@@ -1,0 +1,11 @@
+# Netlify corre el build en cada deploy desde Git (y en cada cambio del CMS).
+# Si subís a mano con Netlify Drop, arrastrá la carpeta dist/ ya generada.
+[build]
+  command = "npm install --no-audit --no-fund && node build.js"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # contenido: el build lee los proyectos de Sanity (dataset público, no hace falta token)
+  SANITY_PROJECT_ID = "ksjgifw0"
+  SANITY_DATASET = "production"

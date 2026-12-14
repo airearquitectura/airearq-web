@@ -1,0 +1,1547 @@
+{
+ "projects": [
+  {
+   "title": "MR 199",
+   "slug": "mr-199",
+   "featured": true,
+   "order": 1,
+   "year": "2025",
+   "category": "Residencial",
+   "location": "Mi Refugio, Canning",
+   "area": "140 m²",
+   "status": "Obra terminada",
+   "team": "Aire",
+   "description": "Renovación de cocina y baños con una paleta cálida y luz indirecta integrada al mobiliario.",
+   "images": [
+    "https://cdn.sanity.io/images/ksjgifw0/production/2d67d65aa01e886962c8e4c4d84b8595b8525c94-5472x3648.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/e6d9293ea12db0288466a0dcb45eac533873674d-5472x3648.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/0ddd30658da1bbd874daa241ed86c787489312d5-3648x5472.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/fe5b68b184d29c683d98d3656f8be94bcbfaaf16-5472x3648.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/a8fd017a9ddd2189034c4470ee533220ebfe852b-5472x3648.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/3ea041dc507bc2bd6ab07b4b0a17e3767bdee263-5472x3648.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/f2e43cc73784f226563f08fb3a87314415663a43-5472x3648.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/0b1919a03aae676e2a021dd6f32e5630048d3321-5472x3648.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/200bf596f6df93ba9c280f26081649720fcdbf2e-3648x5472.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/7f4bb705b9b37ee0371998c76b9f16200f6df3c8-5472x3648.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/8e01850652c0b79ddee6132984571eccfb6af2ed-5472x3648.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/895e97ce75df66ae54daee02d7ef7681af00d9c1-5472x3648.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/9360720251a5e455abb10b56fd4579408c1f3ed9-5472x3648.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/a8c9c79821f8f4e8e130e98bdd97396805269246-5472x3648.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/137f4f39af2bad246ba699b77bb5c22982768126-2355x3767.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/ca8229aaad6d633878117447dc06da408c5a914a-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/ef0cdac040ac4b3d07c9df659f74a695c047865a-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/127085c09f7f5ec0966f5f5b6d4c501ed227be51-4000x3000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/b56fd43a8720ad4c752414a69cca4b98cb74665a-4000x3000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/a1fcdbee4f7183cdee2c468e2d4cf6e60a970c4e-4000x3000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/45a6cfb2bc503f86d8c4885e8b564d5258be7891-4000x3000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/cdc48480f60ce010f93ca2332d7537cebfe57e3b-4000x3000.jpg"
+   ],
+   "cats": [
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Dibujo",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra"
+   ],
+   "dims": [
+    [
+     5472,
+     3648
+    ],
+    [
+     5472,
+     3648
+    ],
+    [
+     3648,
+     5472
+    ],
+    [
+     5472,
+     3648
+    ],
+    [
+     5472,
+     3648
+    ],
+    [
+     5472,
+     3648
+    ],
+    [
+     5472,
+     3648
+    ],
+    [
+     5472,
+     3648
+    ],
+    [
+     3648,
+     5472
+    ],
+    [
+     5472,
+     3648
+    ],
+    [
+     5472,
+     3648
+    ],
+    [
+     5472,
+     3648
+    ],
+    [
+     5472,
+     3648
+    ],
+    [
+     5472,
+     3648
+    ],
+    [
+     2355,
+     3767
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     4000,
+     3000
+    ],
+    [
+     4000,
+     3000
+    ],
+    [
+     4000,
+     3000
+    ],
+    [
+     4000,
+     3000
+    ],
+    [
+     4000,
+     3000
+    ]
+   ],
+   "hero": "https://cdn.sanity.io/images/ksjgifw0/production/f6292227b7212bec54164991e94a9a28fdadba24-5472x3648.jpg",
+   "cover": "https://cdn.sanity.io/images/ksjgifw0/production/9a8c9b9e3b978fa64c82fb4a188464090f08c5d2-3648x5472.jpg"
+  },
+  {
+   "title": "CDC 340",
+   "slug": "cdc-340",
+   "featured": true,
+   "order": 2,
+   "year": "2025",
+   "category": "Residencial",
+   "location": "Club de Campo Hacoaj, Tigre",
+   "area": "410 m²",
+   "status": "Obra terminada",
+   "team": "Aire",
+   "description": "Vivienda en dos volúmenes unidos por una galería. Grandes paños vidriados hacia el jardín y aleros profundos para controlar el sol del oeste.",
+   "images": [
+    "https://cdn.sanity.io/images/ksjgifw0/production/2345dc7bad0c695b170349b59485603e098b58d9-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/a75eeca483ffd2efdd495170b12e5753f2853eff-4000x3000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/2b67658259fe0571c82e41fa129076a90144af8c-4000x3000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/1a0f7f7d79f1fe75d381acdb0a94d09318354b1b-4284x5712.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/3b31512056d079b4d674daa06cbee0e88559a09c-4284x5712.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/a4b5e3f34958ddb0b5b078202135757003b6ea93-4284x5712.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/2c25f324a132ca6ee92524216a82e8801a572d88-4284x5712.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/c5855a10fe11be06ff86b524b9e3556f6b568fdc-4284x5712.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/031104b2d78d9801c44b6fe094267d4479239ede-4284x5712.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/6037cd058003ca5ffc303168871f98ebe66856e9-4284x5712.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/a503f70012b48a6ef17df88f0a1390e35da610dd-4284x5712.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/6802d6b0880a3c0bc2a8defb12ec64809c67a52d-4284x5712.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/5a8be2c8ccafc398aa4728ab07868ef9e4e7255f-4284x5712.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/66e4a11b5064d5dc0d0101199cc8aa42066a8d79-4284x5712.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/9b1ee3264470bea7a9074f7a982bdece307890e7-4284x5712.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/1b8b7ae6d6f5f302194632eef4a406fadd1bbbf6-4284x5712.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/594d05cc3b0fe3979c0b1ddb776acb424af77754-4284x5712.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/c9f5786def94026211f0534ab5a2c7e8cf05ad26-4284x5712.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/fd5150255d322f8bcccba67e7bfc2fdfbc3a16f3-4284x5712.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/8126ccc8fe0088d2d4cc1ae89088e70bca7d197a-4284x5712.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/2237d4a00acd4fa2ee78f8bd2be9858c8f80932f-4284x5712.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/70d0c578eb8c3c07604b628d92f83073acd9629a-4284x5712.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/f8c9845ae347a18c5c2c72f386add3dfbdfcff05-4284x5712.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/2b87388e6de77c23e29a61a30d7b68335b48c34c-4284x5712.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/772313760a721ec8ef8166f24efab9df7c406ea2-4284x5712.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/328c5fc1cb6067dd7cfd660db18bf6b4b09d49e9-3024x4032.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/38c1f60e6d93eae478a8b7139ab52028fbf928d5-4284x5712.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/8a337657091d513738bf8f79bf4bc114b8b136cd-4284x5712.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/1e94a204a7a6ac183291419af8ae9cc6bdd5b107-4284x5712.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/fa1a9fda704710219733e10d95dd03b8b4ce006b-4284x5712.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/ebbc249aa45d3d81354c546f6319e8a58ee9e8a3-3385x4720.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/224d75b371b5ce7c2fe80ca4204bff3cb11f4586-4834x3160.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/64189f878a17d0abb5866188bd4d11fad824af48-4834x3160.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/e6e66a07a8f7de7efc91e48ad50f48377423fbe0-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/2ce689f733513c3d64068514ac20e71c178f68e8-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/fad8781294c1d49cac1efcd2c8db48810680e515-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/59638cd954de2577e477cfa6c8d3e615151fd994-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/d4be5e38fe0fe2372d42c585b9cc0cb04bcfb8fd-4000x3000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/70b3b7c6c68054e08d56de7fb1cc41c4b6d094ac-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/29986c11130ab490f6a2cc8ad35756f68f63bceb-4000x3000.jpg"
+   ],
+   "cats": [
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Dibujo",
+    "Dibujo",
+    "Dibujo",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra"
+   ],
+   "dims": [
+    [
+     3000,
+     4000
+    ],
+    [
+     4000,
+     3000
+    ],
+    [
+     4000,
+     3000
+    ],
+    [
+     4284,
+     5712
+    ],
+    [
+     4284,
+     5712
+    ],
+    [
+     4284,
+     5712
+    ],
+    [
+     4284,
+     5712
+    ],
+    [
+     4284,
+     5712
+    ],
+    [
+     4284,
+     5712
+    ],
+    [
+     4284,
+     5712
+    ],
+    [
+     4284,
+     5712
+    ],
+    [
+     4284,
+     5712
+    ],
+    [
+     4284,
+     5712
+    ],
+    [
+     4284,
+     5712
+    ],
+    [
+     4284,
+     5712
+    ],
+    [
+     4284,
+     5712
+    ],
+    [
+     4284,
+     5712
+    ],
+    [
+     4284,
+     5712
+    ],
+    [
+     4284,
+     5712
+    ],
+    [
+     4284,
+     5712
+    ],
+    [
+     4284,
+     5712
+    ],
+    [
+     4284,
+     5712
+    ],
+    [
+     4284,
+     5712
+    ],
+    [
+     4284,
+     5712
+    ],
+    [
+     4284,
+     5712
+    ],
+    [
+     3024,
+     4032
+    ],
+    [
+     4284,
+     5712
+    ],
+    [
+     4284,
+     5712
+    ],
+    [
+     4284,
+     5712
+    ],
+    [
+     4284,
+     5712
+    ],
+    [
+     3385,
+     4720
+    ],
+    [
+     4834,
+     3160
+    ],
+    [
+     4834,
+     3160
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     4000,
+     3000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     4000,
+     3000
+    ]
+   ],
+   "hero": "https://cdn.sanity.io/images/ksjgifw0/production/9af7108a291216a483f3d99ad3fee33546c4b0e4-4000x3000.jpg",
+   "cover": "https://cdn.sanity.io/images/ksjgifw0/production/031104b2d78d9801c44b6fe094267d4479239ede-4284x5712.jpg"
+  },
+  {
+   "title": "MR 110",
+   "slug": "mr-110",
+   "featured": false,
+   "order": 3,
+   "year": "2025",
+   "category": "Residencial",
+   "location": "Mi Refugio, Canning",
+   "area": "320 m²",
+   "status": "En proceso",
+   "team": "Aire",
+   "description": "Casa de una planta organizada alrededor de un patio central. La luz entra por arriba y la ventilación cruzada resuelve el verano sin aire acondicionado.",
+   "images": [
+    "https://cdn.sanity.io/images/ksjgifw0/production/2ae8358ea27bf6204c7cf78240508e1a65aacaa2-4800x2657.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/ab79faa4d639d58163ecd5646e445440828a0bc6-4798x2668.jpg"
+   ],
+   "cats": [
+    "Dibujo",
+    "Dibujo"
+   ],
+   "dims": [
+    [
+     4800,
+     2657
+    ],
+    [
+     4798,
+     2668
+    ]
+   ],
+   "hero": null,
+   "cover": null
+  },
+  {
+   "title": "La Casa",
+   "slug": "la-casa",
+   "featured": false,
+   "order": 4,
+   "year": "2025",
+   "category": "Institucional",
+   "location": "Belgrano, CABA",
+   "area": "260 m²",
+   "status": "Obra terminada",
+   "team": "Aire",
+   "description": "Intervención sobre una casa existente en Belgrano para uso institucional. Se recuperaron los espacios originales y se abrieron hacia el patio, con luz natural y materiales nobles.",
+   "images": [
+    "https://cdn.sanity.io/images/ksjgifw0/production/41c33cafc79c0d77162db424c42b649f1ce5c6d5-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/f1ad9d4b89c351f1c15d34d712e64f0717dec64c-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/c059b6547633635a3cc2fef4d62546a4a09e4a17-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/d644e9be71d24a3a72862862a28a79469ddbc066-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/48fa8b038f975152f853562c9bfa0bb355b34dde-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/a38729ab5e9968c0ccaf97b4e50af65fff8cc69c-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/7d3b07c18c6bbefb69cbc54f00ce395c2a1b19d0-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/f4558a0e76b8a8a9b4773f2d4bb3f83514e8c034-960x1280.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/bf81b22200affede69c251abeafee325c66e39e4-4590x1540.jpg"
+   ],
+   "cats": [
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Dibujo"
+   ],
+   "dims": [
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     960,
+     1280
+    ],
+    [
+     4590,
+     1540
+    ]
+   ],
+   "hero": null,
+   "cover": "https://cdn.sanity.io/images/ksjgifw0/production/21cc6b12d5de1e58a61b33845e7b59648d3b20e8-3000x4000.jpg"
+  },
+  {
+   "title": "MR 263",
+   "slug": "mr-263",
+   "featured": true,
+   "order": 5,
+   "year": "2025",
+   "category": "Residencial",
+   "location": "Mi Refugio, Canning",
+   "area": "180 m²",
+   "status": "Obra terminada",
+   "team": "Aire",
+   "description": "Reforma interior de cocina, lavadero, baños y placares. Un mueble continuo de roble ordena la circulación y esconde puertas y guardado.",
+   "images": [
+    "https://cdn.sanity.io/images/ksjgifw0/production/0e7678736390ba64866fd2f2dd94ac2df8163736-4501x6001.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/f3f7127186284146e0d25f01703074bc9f5203f6-3422x2405.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/c1b4c6a380a64bfcd45597503ce8f6fc92e44b9c-5472x3648.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/12b142b09de660429c81bfe2e0594b0701fdcba1-3648x5472.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/1d9d46f53a20ab7ab53773628b126615490be153-3648x5472.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/a59edac12124daa0a01d3ade9af84c1437ce7313-3648x5472.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/6d45741cccee50b1bd2b55813706497e1916b023-3648x5472.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/d38538d2ffda99f3c0a05821a43e3ca30540d402-3648x5472.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/200462a3ffd73a9764e86f61e1cd750820947e54-3648x5472.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/23161929515592be6d1bc9e2118e993b4a40931b-3648x5472.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/fcbbc97e6b4f462370f74bd7423fd0b26c57a0ea-5472x3648.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/7596ed6007e5967ee03ba897e82bd65fb8554962-3648x5472.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/4b8f1f6b23f407fbdf23d122aa512ead5d2ee58a-3648x5472.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/4a127926e832fa6b21ca22a25c2cfd746eba1c55-3648x5472.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/3e30ebc7626f9aebd3db7f25ddff8bf2d6071ab4-3648x5472.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/ca085932f72aaec99ce76e2d0e4cf643a34f3b41-3648x5472.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/94f7f01be9a2962801288b529b4cd1d64e642045-3648x5472.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/0a61c472a96241b2794824d0ed53bd5211976a98-3648x5472.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/baf8d0ec3f41b92317d9d0c322fd7264a7076cf5-5472x3648.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/16cb1f4a0be64a517157ba7d6def13c0e8c3ccaf-3648x5472.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/ac0462c6e210aab92393eb8d2896015d9c1606f3-3648x5472.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/6d96c51fe156ec009d6107da6d39c94761b62fce-3648x5472.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/bf25105420d61dd95b5467e4abcfe4cac9e4e856-3648x5472.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/f53bc2d4f602f0a7b8fec31af6ed943df02c90b6-3648x5472.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/aa1ce01eabca95eed99e4e0c4554622232896f3b-3648x5472.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/2bbca0b2083bd89ede0f9fddf9b7bcd51932e0b2-3648x5472.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/a143cd4f50675d284fdbf8c6d9154d0d6bac790d-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/e61ddce4381a6bc2b7f51b963ba6c3956e1bdbfb-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/88a3e8262a077df187d32acdeb8f2863f81d6e67-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/232ea47104340227ca1be6aa007c8b8d4c6ca63f-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/eacf41be976b0a025a3dbdf04c4a077d784edbd4-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/6aa302c16ca385601d1014745d17151bd18da1ab-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/83b1d0cd089c0bd1a95a050cce6cf2ce91187445-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/4f07d6e19e62ce0c44de19fa97708ea8cb7f8d76-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/59cae1e4384d8e45cc39ff5088eda060f87c1d20-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/62a13cce5c843cbd823aa5c0d1c57540297cd62f-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/1bcaa019ef6deb1c8e668bc6f88b242a08e2b62f-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/f3bf584b7d393527eabc4ddd4bf3cfb7bf404ccf-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/cc94449f1dfea9818d757e1926410a4b891ea979-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/a6ddedbf701d4a5ed06a1ebe6705c238279f962a-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/b023992f424440cd7df9a998bdf22b9931c75d05-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/ac97367a4c8e7c4cf6fcc7403503e84e233ba923-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/ec729e1e66f006ddefe272874931f9697ff83931-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/cf21c78bfea4611516be65394a2234b3247c2dee-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/750b28d7e51cd8da1970c0dd529cb92bd0a777e4-4000x3000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/4b71d80f9a297d98ad4ef93c2e0a8d85ab668748-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/d4608bbb33742158ef5561048a56d189c5eca3e3-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/62d6d2ef2b34a0b71611ce0fb7a5758c6b321bc2-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/76cca62750fc5b24eb2705bd37b7009ffb6b043f-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/a8c0a3825d33fd40b3d144155dee97f26a7b20a6-3000x4000.jpg"
+   ],
+   "cats": [
+    "Dibujo",
+    "Dibujo",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra",
+    "En obra"
+   ],
+   "dims": [
+    [
+     4501,
+     6001
+    ],
+    [
+     3422,
+     2405
+    ],
+    [
+     5472,
+     3648
+    ],
+    [
+     3648,
+     5472
+    ],
+    [
+     3648,
+     5472
+    ],
+    [
+     3648,
+     5472
+    ],
+    [
+     3648,
+     5472
+    ],
+    [
+     3648,
+     5472
+    ],
+    [
+     3648,
+     5472
+    ],
+    [
+     3648,
+     5472
+    ],
+    [
+     5472,
+     3648
+    ],
+    [
+     3648,
+     5472
+    ],
+    [
+     3648,
+     5472
+    ],
+    [
+     3648,
+     5472
+    ],
+    [
+     3648,
+     5472
+    ],
+    [
+     3648,
+     5472
+    ],
+    [
+     3648,
+     5472
+    ],
+    [
+     3648,
+     5472
+    ],
+    [
+     5472,
+     3648
+    ],
+    [
+     3648,
+     5472
+    ],
+    [
+     3648,
+     5472
+    ],
+    [
+     3648,
+     5472
+    ],
+    [
+     3648,
+     5472
+    ],
+    [
+     3648,
+     5472
+    ],
+    [
+     3648,
+     5472
+    ],
+    [
+     3648,
+     5472
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     4000,
+     3000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ]
+   ],
+   "hero": "https://cdn.sanity.io/images/ksjgifw0/production/c1b4c6a380a64bfcd45597503ce8f6fc92e44b9c-5472x3648.jpg",
+   "cover": "https://cdn.sanity.io/images/ksjgifw0/production/fdd376d11d0d539ec07e0c4f7eca1967c9d7426b-3000x4000.jpg"
+  },
+  {
+   "title": "MR 53",
+   "slug": "mr-53",
+   "featured": false,
+   "order": 6,
+   "year": "2025",
+   "category": "Residencial",
+   "location": "Mi Refugio, Canning",
+   "area": "95 m²",
+   "status": "Obra terminada",
+   "team": "Aire",
+   "description": "Remodelación de planta baja: se unificaron cocina y comedor en un solo espacio, con un frente de guardado que funciona como muro.",
+   "images": [
+    "https://cdn.sanity.io/images/ksjgifw0/production/537d7861871bdc62e42716f1f669626bae96602e-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/cdac559b1bc9fa697cdb171d33ca9a943cdeb1a2-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/b5113a32f25007782c132b74eb53879e63b2f14a-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/586c74d96f75437ead568367a33de848978ea2b6-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/190b85b8901ab856e6042259b8b0b963ea66bb96-4000x3000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/339f2197587f5c128a6e0c6d4ef675a1de8f1394-4000x3000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/546f4be34c17f4b334e82f9cf6d8326b132440a4-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/99fbc700cb5e2cc8dc9dcbd7d190eec514efaf4c-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/acef8ad2a8f13e619f9569281b644e09dcaee1ac-4000x3000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/a3400fee502a99707f796053549ad5c6bfc537ee-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/bfd9c5dc0bd979cc10f95ccd6a205f07cf41d873-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/906bee00af693c42dff05cdc97d57f2d76191617-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/87dede4ac4ccc312e737d19bb27062e3033ddd39-4000x3000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/382d6e780dcba9adb6d8155fb8ec969e82659ce7-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/b75874d4fbc30977213378d36a650bf6746b893e-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/79b7cdcdce32642a9041acfc92a330519ef1f8ba-4000x3000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/29ca63be7b965efc4a3377ad96f9585e7a3f3ff5-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/af59b63727ba1e244c5b01ff1f85fa1aedef8b93-4808x3219.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/b035f28efb45a4e1990290dc135fb955c786f7a4-4147x1831.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/66831964ac853feb8ac68ce8d445bbb1d2dd0744-1850x2304.jpg"
+   ],
+   "cats": [
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Dibujo",
+    "Dibujo",
+    "Dibujo"
+   ],
+   "dims": [
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     4000,
+     3000
+    ],
+    [
+     4000,
+     3000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     4000,
+     3000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     4000,
+     3000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     4000,
+     3000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     4808,
+     3219
+    ],
+    [
+     4147,
+     1831
+    ],
+    [
+     1850,
+     2304
+    ]
+   ],
+   "hero": null,
+   "cover": "https://cdn.sanity.io/images/ksjgifw0/production/b5a52f8fb449a7416345b8a87d5f15db5c0215d0-3000x4000.jpg"
+  },
+  {
+   "title": "MR 223",
+   "slug": "mr-223",
+   "featured": false,
+   "order": 7,
+   "year": "2025",
+   "category": "Residencial",
+   "location": "Mi Refugio, Canning",
+   "area": "120 m²",
+   "status": "Obra terminada",
+   "team": "Aire",
+   "description": "Ampliación y reforma de cocina con nuevo frente de guardado y una isla que ordena el espacio de trabajo.",
+   "images": [
+    "https://cdn.sanity.io/images/ksjgifw0/production/a9d41d3ad5c536b5657d68af2ef795c3f8f1418c-2197x2124.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/cb76a79a42d54089c5639b3f500915a3f1ddc572-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/d0b8f6ed24f36d3ec6bbeb482be11c2b41a192c9-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/2109811b4f3a3f28b9d0cbcf3edfc49df863e951-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/a063a823bea13cedc2b3a6b4410695a8b1bc747e-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/1a5b96998f1128f3c8163eb92872b693a26fc0de-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/000325a81a9aaebefe45af7932a4c00cff6e3555-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/e2ec928324423ff84e04206f0a1c12cbcff65587-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/18942cb3c1cea943353bea06b2f94cbe40d543b9-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/a060907290324bb7d462dc2129e70eb38a1319f6-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/2cff6c44b1bceacb249529f58291464e5666447c-3000x4000.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/2b7fb4045baa39fb5b3b80b6330b3db577fe6e2c-3000x4000.jpg"
+   ],
+   "cats": [
+    "Dibujo",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado",
+    "Terminado"
+   ],
+   "dims": [
+    [
+     2197,
+     2124
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ],
+    [
+     3000,
+     4000
+    ]
+   ],
+   "planos": [
+    {
+     "title": "Cocina — ampliación",
+     "url": "https://cdn.sanity.io/files/ksjgifw0/production/f96f52b8d3ab9fe514fb13a9c020d2fdaab76e25.pdf"
+    }
+   ],
+   "hero": null,
+   "cover": "https://cdn.sanity.io/images/ksjgifw0/production/bb0795a9d33e8bfc698839e40fa47e5ad8658099-3000x4000.jpg"
+  },
+  {
+   "title": "Itinere Nizuc",
+   "slug": "itinere-nizuc",
+   "featured": false,
+   "team": "Aire",
+   "status": "Proyecto",
+   "order": 8,
+   "images": [
+    "https://cdn.sanity.io/images/ksjgifw0/production/c3ccc6380a1154da0b8ba581da42a9026f13a185-2752x1536.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/297aabf858bf6a31191a8f69b7fc29596239b9b5-2496x1664.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/995ed5eeab9db85082d6a09f4611d78b05cb56f7-2496x1664.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/e5baa77b3d04d93b36d38727563efe475d8daddf-2496x1664.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/4e77fdc162aad2e1cc0a2655cdc3c48cac057541-4480x3030.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/a0691a55944ec28a734eaf57c3cb73c550d11eff-4480x3030.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/93da8965e752bdde9590ff586b49967eee26a5f0-4480x3030.jpg"
+   ],
+   "cats": [
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Dibujo",
+    "Dibujo",
+    "Dibujo"
+   ],
+   "dims": [
+    [
+     2752,
+     1536
+    ],
+    [
+     2496,
+     1664
+    ],
+    [
+     2496,
+     1664
+    ],
+    [
+     2496,
+     1664
+    ],
+    [
+     4480,
+     3030
+    ],
+    [
+     4480,
+     3030
+    ],
+    [
+     4480,
+     3030
+    ]
+   ],
+   "year": "2025",
+   "category": "Institucional",
+   "location": "Zona Norte, Buenos Aires",
+   "area": "2.400 m²",
+   "description": "Edificio institucional de tres niveles con terrazas escalonadas y galerías profundas. Los espacios comunes se abren a patios verdes y la ventilación cruzada acompaña todo el año.",
+   "hero": "https://cdn.sanity.io/images/ksjgifw0/production/c3ccc6380a1154da0b8ba581da42a9026f13a185-2752x1536.jpg",
+   "cover": "https://cdn.sanity.io/images/ksjgifw0/production/e5baa77b3d04d93b36d38727563efe475d8daddf-2496x1664.jpg"
+  },
+  {
+   "title": "Housing",
+   "slug": "housing",
+   "featured": false,
+   "team": "Aire",
+   "category": "Residencial",
+   "status": "Proyecto",
+   "order": 9,
+   "images": [
+    "https://cdn.sanity.io/images/ksjgifw0/production/73f2f7751845e728e81d8d7b0564b4e52f1fd3b9-2512x1680.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/9f81e31fe02109af2f7e236144ec2321eaaeab4e-2512x1680.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/b9d4eec52cc1025b3e76f2972466683047a46771-2512x1680.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/d6aff6556a4424da7a4f196e461f15ca2864404a-2496x1680.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/0c65f3a2d1d7084dbbac027798fce0c6fb6ff09a-2393x2080.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/3ec9152fb5d651178821804059222e2bbcea121f-2391x2705.jpg"
+   ],
+   "cats": [
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Dibujo",
+    "Dibujo"
+   ],
+   "dims": [
+    [
+     2512,
+     1680
+    ],
+    [
+     2512,
+     1680
+    ],
+    [
+     2512,
+     1680
+    ],
+    [
+     2496,
+     1680
+    ],
+    [
+     2393,
+     2080
+    ],
+    [
+     2391,
+     2705
+    ]
+   ],
+   "planos": [
+    {
+     "title": "Planta baja",
+     "url": "https://cdn.sanity.io/files/ksjgifw0/production/f09b0023f193bd0836a3c5e948e18f25421c1f10.pdf"
+    },
+    {
+     "title": "Planta alta",
+     "url": "https://cdn.sanity.io/files/ksjgifw0/production/8a389aee69b208d004a71c41780a0c8acca0b0be.pdf"
+    }
+   ],
+   "year": "2026",
+   "location": "Mi Refugio, Canning",
+   "area": "1.200 m²",
+   "description": "Conjunto de viviendas en tres tipologías que comparten jardines y circulaciones. Cada unidad se abre al verde con galerías profundas y patios propios.",
+   "hero": "https://cdn.sanity.io/images/ksjgifw0/production/b9d4eec52cc1025b3e76f2972466683047a46771-2512x1680.jpg",
+   "cover": "https://cdn.sanity.io/images/ksjgifw0/production/9f81e31fe02109af2f7e236144ec2321eaaeab4e-2512x1680.jpg"
+  },
+  {
+   "title": "Northfield",
+   "slug": "northfield",
+   "featured": false,
+   "team": "Aire",
+   "status": "Proyecto",
+   "order": 10,
+   "images": [
+    "https://cdn.sanity.io/images/ksjgifw0/production/78cdec61a4318b13618e7b785e27baff18532d64-1672x941.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/b3a047b0be1eeb0d7d888b5d73159931c2fea3c8-1672x941.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/99d0527f7b0cad10bbd2de0c1e636e3fbe589b6e-1672x941.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/5421734e1d04ce6504367881a1a09fca927c133e-1672x941.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/b0e96e1bcaae56552d0a6f1474b0dc68afaf8549-1672x941.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/6c54d37c921cbfe591df332b4e216877bbded10b-1672x941.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/4935a976bb10db077911a3e1b7819196e92770e3-1672x941.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/dc04baa1bbd2f45703cc632b7c2ea2ace64acb16-1672x941.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/90f53c4e851fd3a1a050656d7051cf73a03633fe-1672x941.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/7b1ea6c41e76467ed276f6fffd6e0896e1cc98fc-1672x941.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/64fd94eef6cb92087ce1e7ec5c4a68eb7fb16e62-1672x941.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/eeb12c29cfd231bd211be93e951c56d3531fd16d-1672x941.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/e69a812972afc76b481e5b10daa1f715a1f66a51-1672x941.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/f64c63ef7d004dccec4e90dd5df80115254f3fac-1672x941.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/d59bcd08c3b0b6296b0642033314877ac1e1ef53-1672x941.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/76fb752a8c0895917638df3bf1169ffc1766b9cf-1672x941.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/93ce048c6e68241dca351ca19efe97c6e0ec6ebf-1672x941.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/3d01a8d428765f58a07c459f429461439411d5fd-1672x941.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/46324871f45fe22d46898ff5fb1aea43fcb2117a-1672x941.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/87fd94d000f0c89139047c28e748f91808bc1f55-1672x941.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/b5f74e82d8beca04e82c92bf7525584b328036d7-1672x941.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/aa2d118397e4efdaf2e4e2be1628f4a673e105cf-4826x3087.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/072aecef533c1d0c61c200d980779308e0c1a980-4826x3087.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/ff1b8e48979e0c32d92947efa80fa58aa519da32-4826x3087.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/85d94b689b6d032ad6c647d5285722c8509e035e-4826x3087.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/e48bbe4703755cbf891333af599bd508b6199ed3-4826x3087.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/f6cf8bc0400e9ebf2b447b3124c0ff14520b1508-4826x3087.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/bc2581aae4f93e828d4870c557b88ca64e97e8e3-4826x3087.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/c3d64f071bc48e32be43d41327b3228e5780391b-4826x3087.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/85db5a433a2d5e4425162515448740f4eb34ca7d-4826x3087.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/71e1c714f2f485ccf7ef0a9b49dcef063264de99-4826x3087.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/0ff6827011a3bc6f38c09fdcfbb2f4f2649024e3-4826x3087.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/b00ab39bb78e61dcc2b691ebe5946eeb1b3a4b73-4826x3087.jpg"
+   ],
+   "cats": [
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Dibujo",
+    "Dibujo",
+    "Dibujo",
+    "Dibujo",
+    "Dibujo",
+    "Dibujo",
+    "Dibujo",
+    "Dibujo",
+    "Dibujo",
+    "Dibujo",
+    "Dibujo",
+    "Dibujo"
+   ],
+   "dims": [
+    [
+     1672,
+     941
+    ],
+    [
+     1672,
+     941
+    ],
+    [
+     1672,
+     941
+    ],
+    [
+     1672,
+     941
+    ],
+    [
+     1672,
+     941
+    ],
+    [
+     1672,
+     941
+    ],
+    [
+     1672,
+     941
+    ],
+    [
+     1672,
+     941
+    ],
+    [
+     1672,
+     941
+    ],
+    [
+     1672,
+     941
+    ],
+    [
+     1672,
+     941
+    ],
+    [
+     1672,
+     941
+    ],
+    [
+     1672,
+     941
+    ],
+    [
+     1672,
+     941
+    ],
+    [
+     1672,
+     941
+    ],
+    [
+     1672,
+     941
+    ],
+    [
+     1672,
+     941
+    ],
+    [
+     1672,
+     941
+    ],
+    [
+     1672,
+     941
+    ],
+    [
+     1672,
+     941
+    ],
+    [
+     1672,
+     941
+    ],
+    [
+     4826,
+     3087
+    ],
+    [
+     4826,
+     3087
+    ],
+    [
+     4826,
+     3087
+    ],
+    [
+     4826,
+     3087
+    ],
+    [
+     4826,
+     3087
+    ],
+    [
+     4826,
+     3087
+    ],
+    [
+     4826,
+     3087
+    ],
+    [
+     4826,
+     3087
+    ],
+    [
+     4826,
+     3087
+    ],
+    [
+     4826,
+     3087
+    ],
+    [
+     4826,
+     3087
+    ],
+    [
+     4826,
+     3087
+    ]
+   ],
+   "year": "2025",
+   "location": "Zona Norte, Buenos Aires",
+   "area": "6.500 m²",
+   "description": "Propuesta de renovación para un colegio: nuevos espacios para jardín, primaria y secundaria, un SUM y áreas de trabajo docente. Luz natural, materiales cálidos y patios que conectan los niveles.",
+   "category": "Institucional",
+   "hero": "https://cdn.sanity.io/images/ksjgifw0/production/90f53c4e851fd3a1a050656d7051cf73a03633fe-1672x941.jpg",
+   "cover": "https://cdn.sanity.io/images/ksjgifw0/production/6c54d37c921cbfe591df332b4e216877bbded10b-1672x941.jpg"
+  },
+  {
+   "title": "CDC 194",
+   "slug": "cdc-194",
+   "featured": false,
+   "order": 11,
+   "year": "2026",
+   "category": "Residencial",
+   "location": "Club de Campo Hacoaj, Tigre",
+   "status": "En proceso",
+   "team": "Aire",
+   "description": "Vivienda en desarrollo en el Club de Campo Hacoaj. La planta se organiza alrededor de una cocina abierta y espacios de estar que se vuelcan al jardín, con madera cálida y luz natural.",
+   "images": [
+    "https://cdn.sanity.io/images/ksjgifw0/production/c823843aa1439712661d022e452215e0b6679c49-3509x2480.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/246dd1adf848a09902107d663d6ad51bac90bac8-2480x3509.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/16b74347b1f72f782c6ef457c3ae00cb282d3517-1536x2736.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/64dfa1a26191aca5f3cc2a247693c594f1099be7-1568x2672.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/a4e7e33202dd62fc6c0a5120f537646f58aa8681-2224x1888.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/330a0f5e992f6d1dfea29be522723339c2482bb6-2304x1824.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/8f45563ee2d48966fef299dd76452796748e429f-2352x1776.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/33a5ef7ea0374463d6a3f15b02b3bf3cbd7cfcb8-2496x1680.jpg",
+    "https://cdn.sanity.io/images/ksjgifw0/production/4fc9fef3470a35ec0556194257d15e4af077243d-1537x1023.png",
+    "https://cdn.sanity.io/images/ksjgifw0/production/f5e3fe15100b64b639bc75011e34168b66834ea4-1536x1024.png",
+    "https://cdn.sanity.io/images/ksjgifw0/production/3ed2bc572b9731743e3a490507b67d2a47b263e2-1532x1027.png",
+    "https://cdn.sanity.io/images/ksjgifw0/production/3b5f552de3a5ce456e3c6122f86ea61f6508507b-1537x1023.png",
+    "https://cdn.sanity.io/images/ksjgifw0/production/03d923c92183ba44dab8143b147df0f11c1d544d-1534x1025.png",
+    "https://cdn.sanity.io/images/ksjgifw0/production/a14fb3c0c133ca5a33e20f455d8261051034821d-2528x1684.png",
+    "https://cdn.sanity.io/images/ksjgifw0/production/8131f2691b10fa03e1073827f3415d2591f710c5-2528x1682.png"
+   ],
+   "dims": [
+    [
+     3509,
+     2480
+    ],
+    [
+     2480,
+     3509
+    ],
+    [
+     1536,
+     2736
+    ],
+    [
+     1568,
+     2672
+    ],
+    [
+     2224,
+     1888
+    ],
+    [
+     2304,
+     1824
+    ],
+    [
+     2352,
+     1776
+    ],
+    [
+     2496,
+     1680
+    ],
+    [
+     1537,
+     1023
+    ],
+    [
+     1536,
+     1024
+    ],
+    [
+     1532,
+     1027
+    ],
+    [
+     1537,
+     1023
+    ],
+    [
+     1534,
+     1025
+    ],
+    [
+     2528,
+     1684
+    ],
+    [
+     2528,
+     1682
+    ]
+   ],
+   "cats": [
+    "Dibujo",
+    "Dibujo",
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Render",
+    "Render"
+   ],
+   "planos": [],
+   "hero": null,
+   "cover": null
+  }
+ ]
+}

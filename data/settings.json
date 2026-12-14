@@ -1,0 +1,49 @@
+{
+ "studio": "AIRE",
+ "studio_full": "Aidelman - Reichstein Arquitectos",
+ "hero_word": "AIRE",
+ "instagram_url": "https://www.instagram.com/aire.arq/",
+ "instagram_handle": "@aire.arq",
+ "phone_display": "+54 9 11 3080-4884",
+ "whatsapp_number": "5491130804884",
+ "about": {
+  "city": "CABA, Buenos Aires",
+  "address": "Coronel Niceto Vega 5927",
+  "paragraphs": [
+   "Aire es un estudio de arquitectura con base en Buenos Aires que proyecta obras de distintas escalas: viviendas unifamiliares, conjuntos residenciales, edificios institucionales y espacios comunitarios.",
+   "El estudio está dirigido por los arquitectos Ezequiel Reichstein y Manuel Aidelman. Junto a un equipo de colaboradores, hacen posible cada obra, desde la primera idea hasta su construcción.",
+   "Aire interviene tanto en obras nuevas como en preexistencias. Cada proyecto parte de lo particular de su sitio y de quienes lo van a habitar, y busca que los materiales, la estructura, el espacio y la forma construyan juntos una misma idea. En todas las escalas, el estudio mantiene el mismo cuidado, desde la implantación y el paisaje hasta el interiorismo y el equipamiento.",
+   "En su forma de proyectar, la relación entre el interior y el exterior tiene un lugar central. Patios, galerías, jardines y vegetación se piensan como parte de la arquitectura. El resultado son espacios claros, generosos y luminosos, pensados a partir de cómo se viven y se usan."
+  ]
+ },
+ "contact": {
+  "title": "Empezar un proyecto",
+  "intro": "Contanos qué querés hacer. Acompañamos cada proyecto desde la primera idea hasta su construcción, sea una casa, un conjunto de viviendas o un edificio institucional.",
+  "need_title": "Qué nos sirve saber",
+  "need_items": [
+   "Qué querés hacer y dónde: tipo de espacio y ubicación.",
+   "Superficie aproximada y los plazos que tenés en mente.",
+   "Un presupuesto estimado, aunque sea un rango, y referencias o fotos que te inspiren."
+  ],
+  "next_title": "Cómo seguimos",
+  "next_text": "Respondemos en menos de 48 horas. Hacemos una charla inicial sin cargo de 30 minutos, por videollamada o en el taller, y en una semana te enviamos una propuesta de alcance y honorarios.",
+  "button": "Empezar por WhatsApp"
+ },
+ "site_url": "https://airearq.com",
+ "seo_description": "Aire es un estudio de arquitectura en Buenos Aires: viviendas unifamiliares, conjuntos residenciales, edificios institucionales y espacios comunitarios.",
+ "noindex": false,
+ "image_cdn": "netlify",
+ "phones": [
+  {
+   "name": "Manu",
+   "display": "+54 9 11 3080-4884",
+   "number": "5491130804884"
+  },
+  {
+   "name": "Eze",
+   "display": "+54 9 11 6703-1069",
+   "number": "5491167031069"
+  }
+ ],
+ "email": "adm.aireestudio@gmail.com"
+}
