@@ -636,7 +636,7 @@
     }
 
     /* ---------- palabra de portada: AIRE que se esfuma con el cursor ----------
-       La palabra se ve entera y nítida. Cerca del cursor (radio ≈ 20% de la altura de letra) se vuelve polvo fino: se aleja del mouse,
+       La palabra se ve entera y nítida. Cerca del cursor (radio ≈ 25% de la altura de letra) se vuelve polvo fino: se aleja del mouse,
        sube un poco, sigue la dirección del movimiento, flota ≈ 1 s y vuelve despacio (≈ 2,4 s).
        Nunca se dibujan recortes de la letra: el polvo son motas redondas de borde difuso, y el hueco en la palabra es una máscara
        (un punto por mota, ampliada con suavizado) que se abre y se cierra de a poco. Así no aparecen bloques ni escalones.
@@ -651,9 +651,9 @@
       g.fillStyle = gr; g.fillRect(0, 0, s, s);
       return c;
     }
-    // difumina una grilla: dos pasadas de promedio de 5 en cada sentido
+    // difumina una grilla: cuatro pasadas de promedio de 5 en cada sentido
     function soften(a, b, cols, rows) {
-      for (var p = 0; p < 2; p++) {
+      for (var p = 0; p < 4; p++) {
         for (var y = 0; y < rows; y++) for (var x = 0, o = y * cols; x < cols; x++) b[o + x] = ((x > 1 ? a[o + x - 2] : 0) + (x ? a[o + x - 1] : 0) + a[o + x] + (x < cols - 1 ? a[o + x + 1] : 0) + (x < cols - 2 ? a[o + x + 2] : 0)) / 5;
         for (var i = 0, n = cols * rows, c2 = cols * 2; i < n; i++) a[i] = ((i >= c2 ? b[i - c2] : 0) + (i >= cols ? b[i - cols] : 0) + b[i] + (i < n - cols ? b[i + cols] : 0) + (i < n - c2 ? b[i + c2] : 0)) / 5;
       }
@@ -675,7 +675,7 @@
       g.font = '200 ' + F + 'px ' + FONT_HERO; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
       g.fillText(word, W / 2, H / 2);
       var m = g.measureText(word), asc = m.actualBoundingBoxAscent || F * 0.7, des = m.actualBoundingBoxDescent || 0;
-      D.R = Math.max(26, (asc + des) * 0.2);
+      D.R = Math.max(30, (asc + des) * 0.25);
       D.unit = Math.max(3, F / 60);                      // tamaño de la bocanada, proporcional a la letra
       var G = D.gap = Math.max(1.5, F / 190);            // separación entre motas
       // grilla de motas sobre la palabra, con un margen de 2 para que la máscara termine en cero
@@ -696,7 +696,7 @@
       // copia sin lectura frecuente: queda en la placa de video y se dibuja más rápido
       var off = document.createElement('canvas'); off.width = cv.width; off.height = cv.height;
       off.getContext('2d').drawImage(o, 0, 0); D.off = off;
-      var du = document.createElement('canvas'); du.width = W; du.height = H; D.dust = du; D.dctx = du.getContext('2d');
+      var du = document.createElement('canvas'); var ds = W > 720 ? 0.5 : 1; du.width = Math.ceil(W * ds); du.height = Math.ceil(H * ds); D.dust = du; D.dctx = du.getContext('2d'); D.dctx.setTransform(ds, 0, 0, ds, 0, 0); D.ds = ds;
       var mk = document.createElement('canvas'); mk.width = cols; mk.height = rows;
       D.mask = mk; D.mctx = mk.getContext('2d'); D.mimg = D.mctx.createImageData(cols, rows);
       D.gx = x0; D.gy = y0; D.cols = cols; D.rows = rows; D.hole = new Float32Array(cols * rows); D.tmp = new Float32Array(cols * rows);
@@ -727,32 +727,32 @@
       ctx.globalCompositeOperation = 'destination-out';
       ctx.drawImage(D.mask, D.gx, D.gy, cols * G, D.rows * G);
       ctx.globalCompositeOperation = 'source-over';
-      // el polvo va en una capa a resolución simple (es difuso: no necesita más y cuesta 4 veces menos en pantallas de alta densidad).
+      // el polvo va en una capa de baja resolución (es difuso: no necesita más y así no pesa).
       // motas chicas y densas cerca de la letra, bocanadas grandes y tenues lejos
       var dc = D.dctx;
       dc.globalAlpha = 1; dc.clearRect(0, 0, D.W, D.H);
       for (i = 0; i < n; i++) {
         if (!D.h[i]) continue;
-        var a = D.a[i], sz = G * 4 + (U * 3 - G * 4) * a * D.k[i];
-        dc.globalAlpha = D.h[i] * D.w[i] * (0.34 - 0.23 * a);
+        var a = Math.pow(D.a[i], 0.4), sz = G * 5 + (U * 7 - G * 5) * a * D.k[i];
+        dc.globalAlpha = D.h[i] * D.w[i] * (0.2 - 0.178 * a);
         dc.drawImage(P, D.x[i] - sz / 2, D.y[i] - sz / 2, sz, sz);
       }
-      ctx.drawImage(D.dust, 0, 0, D.W, D.H);
+      ctx.drawImage(D.dust, 0, 0, D.dust.width / D.ds, D.dust.height / D.ds);
     }
     var easeIO = function (u) { return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; };
     function step(now) {
       D.raf = 0;
       var dt = Math.min(0.05, (now - (D.last || now)) / 1000); D.last = now;
       var n = D.n, busy = false, R = D.R, mx = D.mx, my = D.my, push = now - D.moved < 60;
-      var f60 = dt * 60, drag = Math.pow(0.93, f60), T = now / 1000, q1 = 5 / R;   // igual de rápido en pantallas de 60 y 120 Hz
+      var f60 = dt * 60, drag = Math.pow(0.93, f60), T = now / 1000, q1 = 5 / R, wide = Math.max(2.4, D.unit * 0.75);   // igual de rápido en pantallas de 60 y 120 Hz
       for (var i = 0; i < n; i++) {
         var st = D.st[i];
         if (push && st !== 1) {
           var dx = D.x[i] - mx, dy = D.y[i] - my, d2 = dx * dx + dy * dy;
           if (d2 < R * R) {
             var d = Math.sqrt(d2) || 1, f = 1 - d / R;
-            D.vx[i] = dx / d * f * 5 + D.pvx * 0.35 + (Math.random() - 0.5) * 1.2;
-            D.vy[i] = dy / d * f * 5 + D.pvy * 0.35 - 1.4 - Math.random() * 1.2;
+            D.vx[i] = dx / d * f * 5 + D.pvx * 0.35 + (Math.random() - 0.5) * wide;
+            D.vy[i] = dy / d * f * 5 + D.pvy * 0.35 - 1.4 + (Math.random() - 0.5) * wide;
             D.st[i] = st = 1; D.t[i] = -Math.random() * 0.25; D.k[i] = 0.5 + Math.random();
           }
         }
