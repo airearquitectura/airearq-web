@@ -298,3 +298,18 @@
 
 /* pie: el subrayado de Instagram mide solo el texto */
 .a-foot > a{justify-self:start}
+
+/* fotos de antes de la obra: bloque cerrado al final del proyecto */
+.a-antes{margin-top:48px;border-top:1px solid var(--ln)}
+.a-antes-b{width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px 0;min-height:44px;font-weight:600;text-align:left}
+.a-antes-b i{position:relative;width:13px;height:13px}
+.a-antes-b i::before,.a-antes-b i::after{content:"";position:absolute;left:0;top:6px;width:13px;height:1.4px;background:currentColor;transition:transform .35s var(--ease-out)}
+.a-antes-b i::after{transform:rotate(90deg)}
+.a-antes-b[aria-expanded="true"] i::after{transform:rotate(0)}
+.a-antes-p:not([hidden]){display:flex;flex-direction:column;gap:28px;padding-top:6px}
+.a-antes-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.a-antes-par figure{margin:0}
+.a-antes-par .a-zoom{display:block;width:100%}
+.a-antes-par img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#eee}
+.a-antes-par figcaption{margin-top:6px;font-size:13px;color:var(--mu)}
+.aire.w-sm .a-antes-par{gap:8px}

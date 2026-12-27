@@ -421,7 +421,7 @@
     }
     on(root, 'click', function (e) {
       if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      var t = e.target.closest ? e.target.closest('[data-go],[data-menu],[data-menu-close],[data-p],[data-close],[data-lb],[data-pg]') : null;
+      var t = e.target.closest ? e.target.closest('[data-go],[data-menu],[data-menu-close],[data-p],[data-close],[data-lb],[data-pg],[data-antes],[data-ab]') : null;
       if (!t || !root.contains(t)) return;
       if (t.hasAttribute('data-go')) { e.preventDefault(); go(t.getAttribute('data-go')); }
       else if (t.hasAttribute('data-p')) { e.preventDefault(); openProject(+t.getAttribute('data-p')); }
@@ -433,6 +433,8 @@
         pg = +t.getAttribute('data-pg'); paginate();
         var w = q('[data-works]'); if (w) w.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
       }
+      else if (t.hasAttribute('data-antes')) { toggleAntes(t); }
+      else if (t.hasAttribute('data-ab')) { openAntes(+t.getAttribute('data-ab'), t); }
       else if (t.hasAttribute('data-lb')) { var lb = t.getAttribute('data-lb').split(':'); openLightbox(+lb[0], +lb[1], t); }
     });
     var lock = function (v) { if (routing) document.documentElement.style.overflow = v ? 'hidden' : ''; };
@@ -474,12 +476,15 @@
       var p = P[i]; if (!p) return;
       var idx = projIdx(p, PF.i === i ? PF.cat : '');
       if (idx.indexOf(k) < 0) idx = projIdx(p, '');
-      LB = { imgs: idx.map(function (j) { return p.images[j]; }), cats: idx.map(function (j) { return catOf(p, j); }), k: Math.max(0, idx.indexOf(k || 0)), title: p.title || '', from: from };
+      showLightbox({ imgs: idx.map(function (j) { return p.images[j]; }), cats: idx.map(function (j) { return catOf(p, j); }), k: Math.max(0, idx.indexOf(k || 0)), title: p.title || '', from: from });
+    }
+    function showLightbox(state) {
+      LB = state;
       var many = LB.imgs.length > 1;
       var mr = q('.a-modal-root');
       mr.innerHTML =
-        '<div class="a-lb" role="dialog" aria-modal="true" aria-label="Imágenes de ' + esc(p.title) + '">' +
-          '<div class="a-lb-top"><span>' + esc(p.title) + ' <span class="a-lb-n" style="color:var(--mu)" aria-live="polite"></span></span><button type="button" data-close>Cerrar</button></div>' +
+        '<div class="a-lb" role="dialog" aria-modal="true" aria-label="Imágenes de ' + esc(LB.title) + '">' +
+          '<div class="a-lb-top"><span>' + esc(LB.title) + ' <span class="a-lb-n" style="color:var(--mu)" aria-live="polite"></span></span><button type="button" data-close>Cerrar</button></div>' +
           '<div class="a-lb-stage">' +
             (many ? '<button type="button" class="a-lb-prev" aria-label="Imagen anterior">←</button>' : '') +
             '<img class="a-lb-img" alt="" decoding="async">' +
@@ -571,7 +576,33 @@
       setTimeout(function () { box.innerHTML = projImgs(PF.i, b.getAttribute('data-pf')); box.classList.remove('sw'); reveal(box); }, reduced ? 0 : 220);
     });
 
+    /* fotos de antes de la obra: bloque cerrado al final del proyecto. No entran en la galería, los filtros ni las portadas;
+       se dibujan recién al abrirlo, así no se descargan si nadie las mira */
+    var AB = { i: -1, imgs: [], cats: [] };
+    function antesHtml(p) {
+      if (!p.antes || !p.antes.length) return '';
+      return '<section class="a-antes"><button type="button" class="a-antes-b" data-antes aria-expanded="false" aria-controls="a-antes-p"><span>Antes</span><i aria-hidden="true"></i></button><div class="a-antes-p" id="a-antes-p" hidden></div></section>';
+    }
+    function toggleAntes(b) {
+      var box = q('.a-antes-p'), open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      box.hidden = !open;
+      if (!open || box.firstChild) return;
+      var p = P[AB.i];
+      box.innerHTML = p.antes.map(function (d) {
+        var ratio = d.dims ? ' style="aspect-ratio:' + d.dims[0] + '/' + d.dims[1] + '"' : '';
+        var fig = function (u, name) {
+          var k = AB.imgs.push(u) - 1; AB.cats.push(name);
+          return '<figure><button type="button" class="a-zoom" data-ab="' + k + '" aria-label="Ampliar foto, ' + name.toLowerCase() + '"><img' + SRC(u, [400, 700, 1000], '(max-width: 760px) 50vw, 33vw') + ratio + ' alt="' + esc(p.title) + ', ' + (name === 'Antes' ? 'antes de la obra' : 'después de la obra') + '" decoding="async"></button><figcaption>' + name + '</figcaption></figure>';
+        };
+        return '<div class="a-antes-par">' + fig(d.antes, 'Antes') + (d.despues ? fig(d.despues, 'Después') : '') + '</div>';
+      }).join('');
+      reveal(box);
+    }
+    function openAntes(k, from) { showLightbox({ imgs: AB.imgs, cats: AB.cats, k: k, title: P[AB.i].title || '', from: from }); }
+
     function renderProject(i) {
+      AB = { i: i, imgs: [], cats: [] };
       var p = P[i], imgs = p.images || [];
       var prev = P[(i - 1 + P.length) % P.length], next = P[(i + 1) % P.length];
       var row = function (k, v) { return v ? '<dt>' + k + '</dt><dd>' + esc(v) + '</dd>' : ''; };
@@ -584,7 +615,7 @@
             '<dl class="a-dl">' + row('Tipo', p.category) + row('Ubicación', p.location) + row('Superficie', p.area) + row('Estado', p.status) + row('Equipo', p.team) + '</dl>' +
             ((p.planos && p.planos.length) ? '<div class="a-pdfs"><p class="a-pdfs-t">Planos</p>' + p.planos.map(function (d) { return '<a href="' + esc(d.url) + '?dl=" download target="_blank" rel="noopener">' + esc(d.title || 'Plano') + ' <span>PDF ↓</span></a>'; }).join('') + '</div>' : '') +
           '</div>' +
-          '<div class="a-proj-col">' + projFilter(p) + '<div class="a-proj-imgs">' + projImgs(i, '') + '</div></div>' +
+          '<div class="a-proj-col">' + projFilter(p) + '<div class="a-proj-imgs">' + projImgs(i, '') + '</div>' + antesHtml(p) + '</div>' +
         '</article>' +
         (P.length > 1 ? '<nav class="a-proj-nav" aria-label="Otros proyectos"><a href="' + (routing ? projPath(prev) : '#') + '" data-go="proyecto/' + esc(slug(prev)) + '" rel="prev">← ' + esc(prev.title) + '</a>' +
           '<a href="' + (routing ? projPath(next) : '#') + '" data-go="proyecto/' + esc(slug(next)) + '" rel="next">' + esc(next.title) + ' →</a></nav>' : '');
