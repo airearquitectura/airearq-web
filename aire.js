@@ -26,11 +26,14 @@
 
   function mount(root, cfg) {
     var S = cfg.settings || {};
-    // orden: año (más nuevo primero) → estado (terminada/en obra, en proceso, proyecto) → nombre
+    // orden: el número "Orden" de Sanity (menor primero); los proyectos sin número van al final,
+    // por año (más nuevo primero) → estado (terminada/en obra, en proceso, proyecto) → nombre
     var RANK = function (st) { st = (st || '').toLowerCase(); return /terminad|en obra/.test(st) ? 0 : /proceso|progreso/.test(st) ? 1 : /proyecto|propuesta/.test(st) ? 2 : 3; };
-    var P = (cfg.projects || []).slice().sort(function (a, b) {
+    var byDate = function (a, b) {
       return (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0) || RANK(a.status) - RANK(b.status) || String(a.title).localeCompare(String(b.title), 'es', { numeric: true });
-    });
+    };
+    var ORD = function (p) { return typeof p.order === 'number' ? p.order : 1e9; };
+    var P = (cfg.projects || []).slice().sort(function (a, b) { return ORD(a) - ORD(b) || byDate(a, b); });
     var A = cfg.asset || function (p) { return p; };
     var IMG = function (p, w) { return safeUrl(cfg.image ? cfg.image(p, w) : A(p)); };
     // src + srcset/sizes (solo si el servidor de imágenes devuelve tamaños distintos)
@@ -290,7 +293,7 @@
     }
 
     /* ---------- índice ---------- */
-    var byYear = P.map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) { return (b.p.year || 0) - (a.p.year || 0); });
+    var byYear = P.map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) { return byDate(a.p, b.p); });
     q('.a-index').innerHTML = byYear.map(function (o) {
         return '<a class="a-row" href="' + (routing ? projPath(o.p) : '#') + '" data-p="' + o.i + '"><span>' + esc(o.p.title) + '</span><span class="c">' + esc(o.p.category) + '</span><span>' + esc(o.p.year) + '</span><span>' + esc(o.p.status) + '</span></a>';
       }).join('');

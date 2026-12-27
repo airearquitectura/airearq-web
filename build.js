@@ -39,7 +39,7 @@ async function fromSanity(S) {
       "contact": {"intro": contact_intro},
       "about": {"city": city, "address": address, "paragraphs": about}},
     "projects": *[_type == "project" && !(_id in path("drafts.**"))] | order(order asc, year desc){
-      _updatedAt, title, "slug": slug.current, year, category, location, area, status, team, description, featured,
+      _updatedAt, title, "slug": slug.current, year, category, location, area, status, team, description, featured, order,
       "hero": portadaHorizontal.asset->url, "cover": portadaVertical.asset->url,
       "images": images[].asset->url,
       "cats": images[].categoria,
@@ -91,9 +91,10 @@ async function fromSanity(S) {
   const fullName = studio + (S.studio_full ? ' — ' + S.studio_full : '');
   const baseDesc = S.seo_description || '';
   // primera imagen del hero (misma regla que aire.js): portada horizontal si existe
-  // mismo orden que aire.js: año desc → estado → nombre
+  // mismo orden que aire.js: número "Orden" de Sanity; sin número, al final por año desc → estado → nombre
   const RANK = (st) => { st = (st || '').toLowerCase(); return /terminad|en obra/.test(st) ? 0 : /proceso|progreso/.test(st) ? 1 : /proyecto|propuesta/.test(st) ? 2 : 3; };
-  P.sort((a, b) => (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0) || RANK(a.status) - RANK(b.status) || String(a.title).localeCompare(String(b.title), 'es', { numeric: true }));
+  const ORD = (p) => (typeof p.order === 'number' ? p.order : 1e9);
+  P.sort((a, b) => ORD(a) - ORD(b) || (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0) || RANK(a.status) - RANK(b.status) || String(a.title).localeCompare(String(b.title), 'es', { numeric: true }));
   const heroP = P.filter((p) => p.hero), heroF = heroP.filter((p) => p.featured);
   const firstImg = heroP.length ? [(heroF[0] || heroP[0]).hero] : (P.find((p) => p.featured && p.images && p.images[0]) || P.find((p) => p.images && p.images[0]) || {}).images;
   // misma URL que arma main.js, para que el preload de la portada sea la misma descarga
