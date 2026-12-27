@@ -83,14 +83,6 @@ async function fromSanity(S) {
     P = P.map((p) => Object.assign({}, p, { dims: p.dims || (p.images || []).map((im) => imgSize(path.join(SRC, im))) }));
   }
 
-  // solo vista previa (netlify.toml, deploy-preview): superpone los cambios que en Sanity siguen en borrador
-  if (process.env.BORRADORES_PREVIA) {
-    const drafts = JSON.parse(read('data/borradores-previa.json'));
-    const live = P.map(slug);
-    P.forEach((p) => Object.assign(p, drafts[slug(p)]));
-    Object.keys(drafts).filter((k) => !live.includes(k)).forEach((k) => P.push(drafts[k])); // proyectos nuevos
-  }
-
   const SITE = String(process.env.URL || S.site_url || '').replace(/\/+$/, '');
   const NOINDEX = !!S.noindex; // demo: nadie la indexa hasta tener el contenido real
   // CDN de imágenes de Netlify: siempre en Netlify, o forzado desde settings (sirve también con dominio propio y deploy a mano)

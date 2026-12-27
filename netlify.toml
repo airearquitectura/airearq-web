@@ -9,7 +9,3 @@
   # contenido: el build lee los proyectos de Sanity (dataset público, no hace falta token)
   SANITY_PROJECT_ID = "ksjgifw0"
   SANITY_DATASET = "production"
-
-# TEMPORAL: muestra en la vista previa los cambios que en Sanity todavía están en borrador. No afecta la web publicada.
-[context.deploy-preview.environment]
-  BORRADORES_PREVIA = "1"
