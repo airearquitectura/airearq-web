@@ -9,3 +9,7 @@
   # contenido: el build lee los proyectos de Sanity (dataset público, no hace falta token)
   SANITY_PROJECT_ID = "ksjgifw0"
   SANITY_DATASET = "production"
+
+# TEMPORAL: muestra en la vista previa el orden que en Sanity todavía está en borrador. No afecta la web publicada.
+[context.deploy-preview.environment]
+  ORDEN_PREVIA = "cdc-340,la-casa,mr-263,mr-199,northfield,mr-223,mr-53,itinere-nizuc,housing,cdc-194,mr-110"

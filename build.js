@@ -81,6 +81,12 @@ async function fromSanity(S) {
     P = P.map((p) => Object.assign({}, p, { dims: p.dims || (p.images || []).map((im) => imgSize(path.join(SRC, im))) }));
   }
 
+  // solo vista previa (netlify.toml, deploy-preview): simula números de Orden que en Sanity siguen en borrador
+  if (process.env.ORDEN_PREVIA) {
+    const prev = process.env.ORDEN_PREVIA.split(',');
+    P.forEach((p) => { const k = prev.indexOf(slug(p)); if (k >= 0) p.order = k + 1; });
+  }
+
   const SITE = String(process.env.URL || S.site_url || '').replace(/\/+$/, '');
   const NOINDEX = !!S.noindex; // demo: nadie la indexa hasta tener el contenido real
   // CDN de imágenes de Netlify: siempre en Netlify, o forzado desde settings (sirve también con dominio propio y deploy a mano)
