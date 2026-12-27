@@ -105,14 +105,6 @@ async function fromSanity(S) {
   P.sort((a, b) => ORD(a) - ORD(b) || (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0) || RANK(a.status) - RANK(b.status) || String(a.title).localeCompare(String(b.title), 'es', { numeric: true }));
   const heroP = P.filter((p) => p.hero), heroF = heroP.filter((p) => p.featured);
   const firstImg = heroP.length ? [(heroF[0] || heroP[0]).hero] : (P.find((p) => p.featured && p.images && p.images[0]) || P.find((p) => p.images && p.images[0]) || {}).images;
-  // misma URL que arma main.js, para que el preload de la portada sea la misma descarga
-  const imgUrl = (p, w) => {
-    if (/^https:\/\/cdn\.sanity\.io\/images\//.test(p)) return p.split('?')[0] + '?w=' + w + '&q=75&auto=format&fit=max';
-    if (/^https?:/.test(p)) return p;
-    const u = '/' + String(p).replace(/^\/+/, '');
-    return CDN ? '/.netlify/images?url=' + encodeURIComponent(u) + '&w=' + w + '&q=72' : u;
-  };
-
   // portada de un proyecto para compartir: primera foto de obra terminada (nunca un plano)
   const coverOf = (p) => {
     if (p.hero) return p.hero;
@@ -172,7 +164,7 @@ async function fromSanity(S) {
   const projList = '<ul>' + P.map(projItem).join('') + '</ul>';
   const ssr = (body) => '<header><a href="/">' + esc(studio) + '</a> ' + nav + '</header><main>' + body + '</main>' + footer;
 
-  function page({ route, title, desc, image, imageAlt, type, jsonld, body, noindex, preload }) {
+  function page({ route, title, desc, image, imageAlt, type, jsonld, body, noindex }) {
     const url = route === null ? null : abs(route);
     const head = [
       `<title>${esc(title)}</title>`,
@@ -196,7 +188,6 @@ async function fromSanity(S) {
           `<meta name="twitter:title" content="${esc(title)}">`, `<meta name="twitter:description" content="${esc(desc)}">`,
           `<meta name="twitter:image" content="${esc(og)}">`, `<meta name="twitter:image:alt" content="${alt}">`];
       })() : []),
-      preload || '',
       jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''
     ].filter(Boolean).join('\n');
     return tpl.replace('<!--HEAD-->', head).replace('<!--SSR-->', body ? ssr(body) : '');
@@ -207,20 +198,11 @@ async function fromSanity(S) {
     fs.writeFileSync(path.join(dir, 'index.html'), html);
   };
 
-  // preload de la primera foto de portada (es el LCP): mismo srcset que arma aire.js
-  const heroWs = [800, 1200, 1600, 2000, 2400];
-  const heroPreload = firstImg && firstImg[0] ? (() => {
-    const urls = heroWs.map((w) => imgUrl(firstImg[0], w));
-    return urls[0] !== urls[urls.length - 1]
-      ? `<link rel="preload" as="image" imagesrcset="${urls.map((u, k) => esc(u) + ' ' + heroWs[k] + 'w').join(', ')}" imagesizes="100vw" fetchpriority="high">`
-      : `<link rel="preload" as="image" href="${esc(urls[0])}" fetchpriority="high">`;
-  })() : '';
-
   const about = ((S.about && S.about.paragraphs) || []).map((t) => `<p>${esc(t)}</p>`).join('');
   const services = (S.services || []).length ? '<h2>Servicios</h2><ul>' + S.services.map((s) => `<li><strong>${esc(s.title)}</strong>: ${esc(s.text)}</li>`).join('') + '</ul>' : '';
   const urls = [];
   const pages = [
-    { route: '/', title: fullName, desc: baseDesc, ...ogPick(0), jsonld: org, preload: heroPreload,
+    { route: '/', title: fullName, desc: baseDesc, ...ogPick(0), jsonld: org,
       body: `<h1>${esc(fullName)}</h1><p>${esc(baseDesc)}</p><h2>Proyectos</h2>${projList}` },
     { route: '/trabajos/', title: 'Trabajos — ' + studio, desc: 'Proyectos de arquitectura e interiorismo de ' + fullName + '.', ...ogPick(1),
       body: `<h1>Trabajos</h1>${projList}` },

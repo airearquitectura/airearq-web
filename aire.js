@@ -75,9 +75,10 @@
     // portada: si algún proyecto tiene "portada horizontal", el hero muestra solo esos (marcados en portada); si no, como antes
     var withHero = P.filter(function (p) { return p.hero; });
     var heroSet = withHero.length ? (withHero.filter(function (p) { return p.featured; }).length ? withHero.filter(function (p) { return p.featured; }) : withHero) : null;
-    // el carrusel sigue el mismo orden que Trabajos (año → estado → nombre)
     var slides = heroSet ? heroSet.map(function (p) { return { img: p.hero, proj: P.indexOf(p) }; })
       : (feat.length ? feat : withImg).map(function (p) { return { img: firstPhoto(p), proj: P.indexOf(p) }; });
+    // el carrusel arranca en un orden distinto en cada visita (Fisher-Yates)
+    for (var si = slides.length - 1; si > 0; si--) { var sj = Math.floor(Math.random() * (si + 1)), st = slides[si]; slides[si] = slides[sj]; slides[sj] = st; }
     // Sanity: recorte 4:5 hecho por el servidor (evita estirar renders/fotos horizontales) y más calidad en dibujos
     var CARD = function (u, dib) {
       var ws = dib ? [900, 1400] : [500, 900, 1300];
