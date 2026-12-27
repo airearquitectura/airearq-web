@@ -1,6 +1,7 @@
 {
  "cdc-340": {
   "order": 1,
+  "hero": "https://cdn.sanity.io/images/ksjgifw0/production/737981cb93395aba307e397b9c53f78447622992-1568x1176.jpg",
   "images": [
    "https://cdn.sanity.io/images/ksjgifw0/production/adef8394468d39aef366eedb1a746eb928c65c92-1600x1200.jpg",
    "https://cdn.sanity.io/images/ksjgifw0/production/58b5b2fc2d45c27d0dfcefda2b344f4b3e68f44d-1118x1491.jpg",
