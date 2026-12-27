@@ -132,10 +132,15 @@
  "la-casa": {
   "order": 2,
   "featured": true,
-  "hero": "https://cdn.sanity.io/images/ksjgifw0/production/243811dcc489dea0a43b0411e3f6e0e5ab7f4b42-1200x800.jpg",
+  "hero": "https://cdn.sanity.io/images/ksjgifw0/production/ba01d21be29a30c61b86ee073d0980f575542116-768x512.jpg",
   "images": [
    "https://cdn.sanity.io/images/ksjgifw0/production/1083ecb04efbecf6e1010688a28b380ed81e88c9-960x1280.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/1039c39affc5f3a59dd30c1645333b6143d9848f-960x1280.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/db6057bfab043f278bf08abc975edcd9fa3de59c-960x1280.jpg",
    "https://cdn.sanity.io/images/ksjgifw0/production/9afc86c18833339de0376f616b27890bf4382736-725x967.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/72bfaae454de3d5e92b8fed29acd76ede8c2581c-758x1011.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/49d605b64f43bf8be2ee0d3986ef1823c62421fe-936x1248.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/a3595c3a5371169c7f60f9b9ac576bf5c41f889a-1162x846.jpg",
    "https://cdn.sanity.io/images/ksjgifw0/production/85c957403dc9bfcdfc5f45be11d754e822f06356-1200x1360.jpg",
    "https://cdn.sanity.io/images/ksjgifw0/production/bfa3ca33bc602cecb8e19e9fb8b38c4087717be1-750x1000.jpg",
    "https://cdn.sanity.io/images/ksjgifw0/production/f5b4b56c92f6bd615246b7cc146c60ed7f9620f1-960x1280.jpg",
@@ -145,6 +150,11 @@
    "https://cdn.sanity.io/images/ksjgifw0/production/bf81b22200affede69c251abeafee325c66e39e4-4590x1540.jpg"
   ],
   "cats": [
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
    "Terminado",
    "Terminado",
    "Terminado",
@@ -161,8 +171,28 @@
     1280
    ],
    [
+    960,
+    1280
+   ],
+   [
+    960,
+    1280
+   ],
+   [
     725,
     967
+   ],
+   [
+    758,
+    1011
+   ],
+   [
+    936,
+    1248
+   ],
+   [
+    1162,
+    846
    ],
    [
     1200,
