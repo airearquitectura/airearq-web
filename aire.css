@@ -139,6 +139,9 @@
 .a-prow.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .a-prow.n2 img{aspect-ratio:4/5;object-fit:cover}
 .a-prow.n3 img{aspect-ratio:3/4;object-fit:cover}
+.aire .a-prow .a-zoom.dib img{object-fit:contain;background:#fff}   /* planos enteros, sin recorte */
+.aire .a-prow:not(:has(.a-zoom:not(.dib))){align-items:center}   /* fila de solo planos: cada uno en su proporción */
+.aire .a-prow:not(:has(.a-zoom:not(.dib))) img{aspect-ratio:auto;height:auto}
 .a-zoom{display:block;width:100%;cursor:zoom-in}
 .a-proj-imgs img{display:block;width:100%;height:auto;background:#eee}
 .a-proj-nav{display:flex;justify-content:space-between;gap:20px;margin-top:48px;padding-top:14px;border-top:1px solid var(--ln)}
@@ -289,6 +292,7 @@
 .aire.w-sm .a-foot{gap:6px;padding:16px 20px 22px;font-size:16px}
 .aire.w-sm .a-row{grid-template-columns:minmax(0,1fr) 3.2em 8.4em;gap:12px;padding:5px 0}
 .aire.w-sm .a-row > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aire.w-sm .a-row:not(.h) > span:first-child{white-space:normal;overflow:visible}   /* el nombre pasa a otro renglón, no se corta */
 .aire.w-sm .a-prog-t{padding:12px}
 .aire.w-sm .a-pfilter{gap:6px 16px}
 

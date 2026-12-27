@@ -26,11 +26,14 @@
 
   function mount(root, cfg) {
     var S = cfg.settings || {};
-    // orden: año (más nuevo primero) → estado (terminada/en obra, en proceso, proyecto) → nombre
+    // orden: el número "Orden" de Sanity (menor primero); los proyectos sin número van al final,
+    // por año (más nuevo primero) → estado (terminada/en obra, en proceso, proyecto) → nombre
     var RANK = function (st) { st = (st || '').toLowerCase(); return /terminad|en obra/.test(st) ? 0 : /proceso|progreso/.test(st) ? 1 : /proyecto|propuesta/.test(st) ? 2 : 3; };
-    var P = (cfg.projects || []).slice().sort(function (a, b) {
+    var byDate = function (a, b) {
       return (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0) || RANK(a.status) - RANK(b.status) || String(a.title).localeCompare(String(b.title), 'es', { numeric: true });
-    });
+    };
+    var ORD = function (p) { return typeof p.order === 'number' ? p.order : 1e9; };
+    var P = (cfg.projects || []).slice().sort(function (a, b) { return ORD(a) - ORD(b) || byDate(a, b); });
     var A = cfg.asset || function (p) { return p; };
     var IMG = function (p, w) { return safeUrl(cfg.image ? cfg.image(p, w) : A(p)); };
     // src + srcset/sizes (solo si el servidor de imágenes devuelve tamaños distintos)
@@ -41,7 +44,7 @@
       return out;
     };
     // medidas reales (las calcula build.js / Sanity): evitan saltos y que el lazy-load cargue todo de golpe
-    var DIM = function (p, k) { var d = p.dims && p.dims[k]; return d ? ' width="' + d[0] + '" height="' + d[1] + '"' : ' width="1500" height="1000"'; };
+    var DIM = function (pic) { var d = pic.dims; return d ? ' width="' + d[0] + '" height="' + d[1] + '"' : ' width="1500" height="1000"'; };
     var routing = cfg.router === 'path';
     var off = [];
     var on = function (el, ev, fn, opt) { el.addEventListener(ev, fn, opt); off.push(function () { el.removeEventListener(ev, fn, opt); }); };
@@ -63,18 +66,20 @@
     if (routing) root.classList.add('pub');   // sitio publicado: la página ocupa al menos una pantalla (pie abajo)
     if (finePointer) root.classList.add('has-cursor');
 
-    /* ---------- slides de portada: foto principal de los proyectos marcados (o de todos) ---------- */
-    var withImg = P.filter(function (p) { return p.images && p.images[0]; });
-    var feat = withImg.filter(function (p) { return p.featured; });
+    /* ---------- slides de portada: solo fotos de obras terminadas, nunca renders ni dibujos ---------- */
     // categorías de imagen: Terminado, En obra, Render, Dibujo ("Foto" = Terminado, datos viejos)
     var isDone = function (c) { return c === 'Terminado' || c === 'Foto' || !c; };
-    var firstPhoto = function (p) { var c = p.cats || [], k; for (k = 0; k < p.images.length; k++) if (isDone(c[k])) return p.images[k]; for (k = 0; k < p.images.length; k++) if (c[k] !== 'Dibujo') return p.images[k]; return p.images[0]; };
-    // portada: si algún proyecto tiene "portada horizontal", el hero muestra solo esos (marcados en portada); si no, como antes
-    var withHero = P.filter(function (p) { return p.hero; });
-    var heroSet = withHero.length ? (withHero.filter(function (p) { return p.featured; }).length ? withHero.filter(function (p) { return p.featured; }) : withHero) : null;
-    // el carrusel sigue el mismo orden que Trabajos (año → estado → nombre)
-    var slides = heroSet ? heroSet.map(function (p) { return { img: p.hero, proj: P.indexOf(p) }; })
-      : (feat.length ? feat : withImg).map(function (p) { return { img: firstPhoto(p), proj: P.indexOf(p) }; });
+    var firstPhoto = function (p) { var c = p.cats || [], im = p.images || [], k; for (k = 0; k < im.length; k++) if (isDone(c[k])) return im[k]; return ''; };
+    // portada horizontal del proyecto; si esa misma imagen está en la galería como Render, Dibujo o En obra, no se usa
+    var heroPhoto = function (p) { var k = p.hero ? (p.images || []).indexOf(p.hero) : -1; return p.hero && (k < 0 || isDone((p.cats || [])[k])) ? p.hero : ''; };
+    var done = P.filter(function (p) { return /terminad/i.test(p.status || ''); });
+    var slidesOf = function (list, img) { return list.map(function (p) { return { img: img(p), proj: P.indexOf(p) }; }).filter(function (s) { return s.img; }); };
+    var feat = done.filter(function (p) { return p.featured; });
+    // marcadas con portada horizontal → cualquiera con portada horizontal → primera foto terminada
+    var slides = [[feat, heroPhoto], [done, heroPhoto], [feat, firstPhoto], [done, firstPhoto]]
+      .reduce(function (r, o) { return r.length ? r : slidesOf(o[0], o[1]); }, []);
+    // el carrusel arranca en un orden distinto en cada visita (Fisher-Yates)
+    for (var si = slides.length - 1; si > 0; si--) { var sj = Math.floor(Math.random() * (si + 1)), st = slides[si]; slides[si] = slides[sj]; slides[sj] = st; }
     // Sanity: recorte 4:5 hecho por el servidor (evita estirar renders/fotos horizontales) y más calidad en dibujos
     var CARD = function (u, dib) {
       var ws = dib ? [900, 1400] : [500, 900, 1300];
@@ -290,7 +295,7 @@
     }
 
     /* ---------- índice ---------- */
-    var byYear = P.map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) { return (b.p.year || 0) - (a.p.year || 0); });
+    var byYear = P.map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) { return byDate(a.p, b.p); });
     q('.a-index').innerHTML = byYear.map(function (o) {
         return '<a class="a-row" href="' + (routing ? projPath(o.p) : '#') + '" data-p="' + o.i + '"><span>' + esc(o.p.title) + '</span><span class="c">' + esc(o.p.category) + '</span><span>' + esc(o.p.year) + '</span><span>' + esc(o.p.status) + '</span></a>';
       }).join('');
@@ -467,14 +472,16 @@
     function lbStep(d) { if (!LB) return; LB.k = (LB.k + d + LB.imgs.length) % LB.imgs.length; lbShow(); }
     function openLightbox(i, k, from) {
       var p = P[i]; if (!p) return;
-      var idx = projIdx(p, PF.i === i ? PF.cat : '');
-      if (idx.indexOf(k) < 0) idx = projIdx(p, '');
-      LB = { imgs: idx.map(function (j) { return p.images[j]; }), cats: idx.map(function (j) { return catOf(p, j); }), k: Math.max(0, idx.indexOf(k || 0)), title: p.title || '', from: from };
+      var list = projPics(p, PF.i === i ? PF.cat : '');
+      showLightbox({ imgs: list.map(function (d) { return d.url; }), cats: list.map(function (d) { return d.cat; }), k: list[k] ? k : 0, title: p.title || '', from: from });
+    }
+    function showLightbox(state) {
+      LB = state;
       var many = LB.imgs.length > 1;
       var mr = q('.a-modal-root');
       mr.innerHTML =
-        '<div class="a-lb" role="dialog" aria-modal="true" aria-label="Imágenes de ' + esc(p.title) + '">' +
-          '<div class="a-lb-top"><span>' + esc(p.title) + ' <span class="a-lb-n" style="color:var(--mu)" aria-live="polite"></span></span><button type="button" data-close>Cerrar</button></div>' +
+        '<div class="a-lb" role="dialog" aria-modal="true" aria-label="Imágenes de ' + esc(LB.title) + '">' +
+          '<div class="a-lb-top"><span>' + esc(LB.title) + ' <span class="a-lb-n" style="color:var(--mu)" aria-live="polite"></span></span><button type="button" data-close>Cerrar</button></div>' +
           '<div class="a-lb-stage">' +
             (many ? '<button type="button" class="a-lb-prev" aria-label="Imagen anterior">←</button>' : '') +
             '<img class="a-lb-img" alt="" decoding="async">' +
@@ -534,26 +541,32 @@
       }
       return rows;
     }
-    /* imágenes del proyecto, con filtro por categoría (Terminado · En obra · Render · Dibujo) */
+    /* imágenes del proyecto, con filtro por categoría (Terminado · En obra · Render · Dibujo · Antes).
+       Las de antes de la obra viven aparte (p.antes): se ven solo con su filtro, nunca en Todo ni en las portadas */
     var CATS = ['Terminado', 'En obra', 'Render', 'Dibujo'], PF = { i: -1, cat: '' };
     var catOf = function (p, k) { var c = (p.cats || [])[k]; return c === 'Foto' || !c ? 'Terminado' : c; };
-    function projIdx(p, cat) { var out = []; (p.images || []).forEach(function (u, k) { if (!cat || catOf(p, k) === cat) out.push(k); }); return out; }
+    function projPics(p, cat) {
+      if (cat === 'Antes') return (p.antes || []).map(function (d) { return { url: d.url, cat: 'Antes', dims: d.dims }; });
+      return (p.images || []).map(function (u, k) { return { url: u, cat: catOf(p, k), dims: (p.dims || [])[k] }; }).filter(function (d) { return !cat || d.cat === cat; });
+    }
     function projFilter(p) {
-      var n = {}; (p.images || []).forEach(function (u, k) { var c = catOf(p, k); n[c] = (n[c] || 0) + 1; });
-      var present = CATS.filter(function (c) { return n[c]; });
-      if (present.length < 2) return '';
-      return '<div class="a-pfilter" role="group" aria-label="Filtrar imágenes"><button type="button" data-pf="" aria-pressed="true">Todo <span>' + (p.images || []).length + '</span></button>' +
-        present.map(function (c) { return '<button type="button" data-pf="' + c + '" aria-pressed="false">' + c + ' <span>' + n[c] + '</span></button>'; }).join('') + '</div>';
+      var count = function (c) { return projPics(p, c).length; };
+      var present = CATS.filter(count);
+      if (present.length < 2) present = [];   // con una sola categoría alcanza con Todo
+      if (count('Antes')) present.push('Antes');
+      if (!present.length) return '';
+      return '<div class="a-pfilter" role="group" aria-label="Filtrar imágenes"><button type="button" data-pf="" aria-pressed="true">Todo <span>' + count('') + '</span></button>' +
+        present.map(function (c) { return '<button type="button" data-pf="' + c + '" aria-pressed="false">' + c + ' <span>' + count(c) + '</span></button>'; }).join('') + '</div>';
     }
     function projImgs(i, cat) {
-      var p = P[i], imgs = p.images || [], idx = projIdx(p, cat);
+      var p = P[i], list = projPics(p, cat);
       PF = { i: i, cat: cat };
-      return projRows(p, idx.length).map(function (row) {
+      return projRows(p, list.length).map(function (row) {
         var ws = row.n === 1 ? [800, 1200, 1600, 2000] : (row.n === 2 ? [600, 900, 1200] : [400, 700, 1000]);
         var sz = '(max-width: 760px) 100vw, ' + (row.n === 1 ? 66 : row.n === 2 ? 33 : 22) + 'vw';
         return '<div class="a-prow n' + row.n + '">' + row.idx.map(function (j) {
-          var k = idx[j];
-          return '<button type="button" class="a-zoom' + (catOf(p, k) === 'Dibujo' ? ' dib' : '') + '" data-lb="' + i + ':' + k + '" aria-label="Ampliar imagen ' + (j + 1) + ' de ' + idx.length + '"><img' + SRC(imgs[k], ws, sz) + DIM(p, k) + ' alt="' + esc(p.title) + ', ' + esc(catOf(p, k).toLowerCase()) + ', imagen ' + (j + 1) + '" decoding="async"' + (j > 1 ? ' loading="lazy"' : '') + '></button>';
+          var d = list[j];
+          return '<button type="button" class="a-zoom' + (d.cat === 'Dibujo' ? ' dib' : '') + '" data-lb="' + i + ':' + j + '" aria-label="Ampliar imagen ' + (j + 1) + ' de ' + list.length + '"><img' + SRC(d.url, ws, sz) + DIM(d) + ' alt="' + esc(p.title) + ', ' + (d.cat === 'Antes' ? 'antes de la obra' : esc(d.cat.toLowerCase())) + ', imagen ' + (j + 1) + '" decoding="async"' + (j > 1 ? ' loading="lazy"' : '') + '></button>';
         }).join('') + '</div>';
       }).join('');
     }

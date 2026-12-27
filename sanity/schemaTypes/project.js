@@ -33,6 +33,12 @@ export const project = defineType({
       validation: (r) => r.min(1)
     }),
     defineField({
+      name: 'antes', title: 'Fotos de antes de la obra', type: 'array',
+      description: 'Opcional. Se ven solo al tocar el filtro "Antes" del proyecto; nunca en Todo ni en las portadas. Arrastrá para ordenar. Usar solo fotos previas (no de demolición ni de obra), sin personas.',
+      of: [defineArrayMember({ type: 'image', options: { hotspot: true } })],
+      options: { layout: 'grid' }
+    }),
+    defineField({
       name: 'planos', title: 'Planos en PDF (descargables)', type: 'array',
       description: 'Opcional. Se muestran como links de descarga en la página del proyecto.',
       of: [{ type: 'file', options: { accept: 'application/pdf' }, fields: [{ name: 'title', title: 'Nombre', type: 'string' }] }]
