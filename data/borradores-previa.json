@@ -1028,5 +1028,90 @@
     3200
    ]
   ]
+ },
+ "muniz": {
+  "slug": "muniz",
+  "order": 9.5,
+  "title": "Muñiz",
+  "year": "2026",
+  "category": "Residencial",
+  "location": null,
+  "area": null,
+  "status": "Proyecto",
+  "team": "Aire",
+  "featured": false,
+  "description": "Pabellón con gimnasio, sauna y parrilla junto a la pileta, y renovación de la galería de la casa. Cielorraso de madera, luz perimetral y toldos verticales.",
+  "hero": "https://cdn.sanity.io/images/ksjgifw0/production/aa6b6f87832aec489a0e4d7ff89c70d7a1aef3b5-1920x1080.jpg",
+  "cover": "https://cdn.sanity.io/images/ksjgifw0/production/898889c1bb89ba0e76844372182b4ffdbba1a6f2-1080x1440.jpg",
+  "planos": [
+   {
+    "title": "Planta pabellón",
+    "url": "https://cdn.sanity.io/files/ksjgifw0/production/75c0e44e21e6cf6485eb8ef1952087d6f3ab3bb3.pdf"
+   },
+   {
+    "title": "Planta galería",
+    "url": "https://cdn.sanity.io/files/ksjgifw0/production/eb966d933574d891d87a6d40ffa93b06349d1afe.pdf"
+   }
+  ],
+  "images": [
+   "https://cdn.sanity.io/images/ksjgifw0/production/d285771ac8246ea35cd613bbdfab171a5c1c2f9f-3400x2059.png",
+   "https://cdn.sanity.io/images/ksjgifw0/production/aa6b6f87832aec489a0e4d7ff89c70d7a1aef3b5-1920x1080.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/0493e246153c7b8f69572b60ec67d46161f46155-2560x1440.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/78f841b062be11c272a607dede15500567254968-2560x1440.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/75cce3d696ffca971bd3824f9ae3e32f28cbbb52-2528x1682.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/0620680b978110360a7767cd9e0a5044776ac62a-2528x1682.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/aa65b926cc407249a86c6dff72cc8acfc46443b5-2528x1682.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/7eb9005fae36c24bd5909142a625c02726dbc4fb-2560x1704.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/05b100b3641351eb179411ee30408ca7014c3fbc-3400x1888.png"
+  ],
+  "cats": [
+   "Dibujo",
+   "Render",
+   "Render",
+   "Render",
+   "Render",
+   "Render",
+   "Render",
+   "Render",
+   "Dibujo"
+  ],
+  "dims": [
+   [
+    3400,
+    2059
+   ],
+   [
+    1920,
+    1080
+   ],
+   [
+    2560,
+    1440
+   ],
+   [
+    2560,
+    1440
+   ],
+   [
+    2528,
+    1682
+   ],
+   [
+    2528,
+    1682
+   ],
+   [
+    2528,
+    1682
+   ],
+   [
+    2560,
+    1704
+   ],
+   [
+    3400,
+    1888
+   ]
+  ]
  }
 }
