@@ -129,7 +129,25 @@
    ]
   ],
   "title": "CDC 340",
-  "cover": "https://cdn.sanity.io/images/ksjgifw0/production/f71b25d5589bb0b88debbd89d397ed803aa5885c-1131x1505.jpg"
+  "cover": "https://cdn.sanity.io/images/ksjgifw0/production/f71b25d5589bb0b88debbd89d397ed803aa5885c-1131x1505.jpg",
+  "antes": [
+   {
+    "antes": "https://cdn.sanity.io/images/ksjgifw0/production/42fcc9fe86108faddc84edc38262def343811960-2400x2383.jpg",
+    "despues": "https://cdn.sanity.io/images/ksjgifw0/production/adef8394468d39aef366eedb1a746eb928c65c92-1600x1200.jpg",
+    "dims": [
+     2400,
+     2383
+    ]
+   },
+   {
+    "antes": "https://cdn.sanity.io/images/ksjgifw0/production/fdf37b7ccec45f2438addc3e50618cf85a11d49f-2400x1928.jpg",
+    "despues": "https://cdn.sanity.io/images/ksjgifw0/production/2750336eda613249c223a43823886daa6f4d7fbe-1494x1119.jpg",
+    "dims": [
+     2400,
+     1928
+    ]
+   }
+  ]
  },
  "la-casa": {
   "order": 2,
@@ -384,6 +402,24 @@
     3200,
     2980
    ]
+  ],
+  "antes": [
+   {
+    "antes": "https://cdn.sanity.io/images/ksjgifw0/production/e6734c766409001a7173249e22a83f36104e05b3-1915x2400.jpg",
+    "despues": "https://cdn.sanity.io/images/ksjgifw0/production/12b142b09de660429c81bfe2e0594b0701fdcba1-3648x5472.jpg",
+    "dims": [
+     1915,
+     2400
+    ]
+   },
+   {
+    "antes": "https://cdn.sanity.io/images/ksjgifw0/production/52b98fe66cee24c375c9deabd9161889d82e617d-1911x2400.jpg",
+    "despues": "https://cdn.sanity.io/images/ksjgifw0/production/6d45741cccee50b1bd2b55813706497e1916b023-3648x5472.jpg",
+    "dims": [
+     1911,
+     2400
+    ]
+   }
   ]
  },
  "mr-199": {
@@ -490,7 +526,25 @@
     4591
    ]
   ],
-  "title": "MR 199"
+  "title": "MR 199",
+  "antes": [
+   {
+    "antes": "https://cdn.sanity.io/images/ksjgifw0/production/1d084bb8f961c27b2007a3b5e9dc88da3a694040-1080x950.jpg",
+    "despues": "https://cdn.sanity.io/images/ksjgifw0/production/e6d9293ea12db0288466a0dcb45eac533873674d-5472x3648.jpg",
+    "dims": [
+     1080,
+     950
+    ]
+   },
+   {
+    "antes": "https://cdn.sanity.io/images/ksjgifw0/production/21096cb17bbc81f7d4858d7782043892fd416793-1120x1190.jpg",
+    "despues": "https://cdn.sanity.io/images/ksjgifw0/production/0ddd30658da1bbd874daa241ed86c787489312d5-3648x5472.jpg",
+    "dims": [
+     1120,
+     1190
+    ]
+   }
+  ]
  },
  "northfield": {
   "order": 5,
@@ -746,7 +800,25 @@
     3030
    ]
   ],
-  "title": "MR 223"
+  "title": "MR 223",
+  "antes": [
+   {
+    "antes": "https://cdn.sanity.io/images/ksjgifw0/production/0d353d6d03cbbb5b64090ae3afea4e3fbdb23cf7-1459x1083.jpg",
+    "despues": "https://cdn.sanity.io/images/ksjgifw0/production/559a317b73864d0fc69f6a02cee1d615fa91c109-2895x3880.jpg",
+    "dims": [
+     1459,
+     1083
+    ]
+   },
+   {
+    "antes": "https://cdn.sanity.io/images/ksjgifw0/production/084ba9c13ad3816d1507b2a7a28eb1ef39f2883e-965x718.jpg",
+    "despues": "https://cdn.sanity.io/images/ksjgifw0/production/be512d86eb10cb85d57d9542d1ee59c55492995a-2865x3840.jpg",
+    "dims": [
+     965,
+     718
+    ]
+   }
+  ]
  },
  "mr-53": {
   "order": 7,
@@ -867,7 +939,25 @@
     2304
    ]
   ],
-  "title": "MR 53"
+  "title": "MR 53",
+  "antes": [
+   {
+    "antes": "https://cdn.sanity.io/images/ksjgifw0/production/8c901295b51c99ca1ecf8ee59aae99fc531e6b89-2400x1800.jpg",
+    "despues": "https://cdn.sanity.io/images/ksjgifw0/production/9a4a21c1ca5abb728f24045a617b644d994e9797-3000x3580.jpg",
+    "dims": [
+     2400,
+     1800
+    ]
+   },
+   {
+    "antes": "https://cdn.sanity.io/images/ksjgifw0/production/6d8607b7a6de72998ef74e8f9a9b7b86863c767e-1920x2400.jpg",
+    "despues": "https://cdn.sanity.io/images/ksjgifw0/production/278b9ccd6658a1184207cf897281b7efdf5d6e22-2445x3720.jpg",
+    "dims": [
+     1920,
+     2400
+    ]
+   }
+  ]
  },
  "housing": {
   "hero": "https://cdn.sanity.io/images/ksjgifw0/production/35bee8a1541304773ce06e9038083c96115fa720-2000x1125.jpg",
@@ -1208,6 +1298,16 @@
     3600,
     2652
    ]
+  ],
+  "antes": [
+   {
+    "antes": "https://cdn.sanity.io/images/ksjgifw0/production/c7a99c95915aa005c3ce06a8c9cb472be19580e1-2000x2400.jpg",
+    "despues": "https://cdn.sanity.io/images/ksjgifw0/production/eab42931b26a780a08195833ccad1874f3f3fdcf-2400x3200.jpg",
+    "dims": [
+     2000,
+     2400
+    ]
+   }
   ]
  },
  "muniz": {
