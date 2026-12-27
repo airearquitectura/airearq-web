@@ -513,7 +513,97 @@
  "mr-223": {
   "order": 6,
   "featured": true,
-  "hero": "https://cdn.sanity.io/images/ksjgifw0/production/5d3cf6a2f9d7ae6b6932cb2776939eb78ca5e6e3-3000x2000.jpg"
+  "hero": "https://cdn.sanity.io/images/ksjgifw0/production/5d3cf6a2f9d7ae6b6932cb2776939eb78ca5e6e3-3000x2000.jpg",
+  "planos": [
+   {
+    "title": "Planta",
+    "url": "https://cdn.sanity.io/files/ksjgifw0/production/873edf6958593a98f0f385ac92ab9f141b097ec2.pdf"
+   }
+  ],
+  "images": [
+   "https://cdn.sanity.io/images/ksjgifw0/production/4e2c0e700b9e734e77187e3cb090d7e3b32f9566-3401x3030.png",
+   "https://cdn.sanity.io/images/ksjgifw0/production/559a317b73864d0fc69f6a02cee1d615fa91c109-2895x3880.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/45ea407ecb9ecd031f05c90bec870bd5741667c4-3000x4000.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/be512d86eb10cb85d57d9542d1ee59c55492995a-2865x3840.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/90b591cd840b1f37d390cad60fbf3b85f2755960-3000x4000.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/a063a823bea13cedc2b3a6b4410695a8b1bc747e-3000x4000.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/2109811b4f3a3f28b9d0cbcf3edfc49df863e951-3000x4000.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/2ca9b037783dde99fd76d44d6453514351df1897-3000x4000.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/eeec93e0cf0590df5d8af081d87327cd7671a165-3000x4000.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/91eeae089bb2d262995317a8baa184c3ee5d3315-3000x4000.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/2b7fb4045baa39fb5b3b80b6330b3db577fe6e2c-3000x4000.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/cb76a79a42d54089c5639b3f500915a3f1ddc572-3000x4000.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/57427e24bd9a2ca164c9ec126a906d2503ecd6a4-3000x4000.jpg"
+  ],
+  "cats": [
+   "Dibujo",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado"
+  ],
+  "dims": [
+   [
+    3401,
+    3030
+   ],
+   [
+    2895,
+    3880
+   ],
+   [
+    3000,
+    4000
+   ],
+   [
+    2865,
+    3840
+   ],
+   [
+    3000,
+    4000
+   ],
+   [
+    3000,
+    4000
+   ],
+   [
+    3000,
+    4000
+   ],
+   [
+    3000,
+    4000
+   ],
+   [
+    3000,
+    4000
+   ],
+   [
+    3000,
+    4000
+   ],
+   [
+    3000,
+    4000
+   ],
+   [
+    3000,
+    4000
+   ],
+   [
+    3000,
+    4000
+   ]
+  ]
  },
  "mr-53": {
   "order": 7,
