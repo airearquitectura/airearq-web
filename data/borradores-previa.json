@@ -567,6 +567,13 @@
   "title": "MR 199",
   "antes": [
    {
+    "url": "https://cdn.sanity.io/images/ksjgifw0/production/d57f7e3ba60be967946a44ee5120693fcd81db5d-2400x1170.jpg",
+    "dims": [
+     2400,
+     1170
+    ]
+   },
+   {
     "url": "https://cdn.sanity.io/images/ksjgifw0/production/2dc21cbf385e26d6459e0cc2da123dc1be169e74-2400x2107.jpg",
     "dims": [
      2400,
@@ -578,13 +585,6 @@
     "dims": [
      2260,
      2400
-    ]
-   },
-   {
-    "url": "https://cdn.sanity.io/images/ksjgifw0/production/d57f7e3ba60be967946a44ee5120693fcd81db5d-2400x1170.jpg",
-    "dims": [
-     2400,
-     1170
     ]
    },
    {
@@ -893,13 +893,6 @@
      1800,
      2400
     ]
-   },
-   {
-    "url": "https://cdn.sanity.io/images/ksjgifw0/production/9e4901cb3f4442d4a8316f15cdbec7db0727f4c9-1800x2400.jpg",
-    "dims": [
-     1800,
-     2400
-    ]
    }
   ]
  },
@@ -1039,17 +1032,17 @@
     ]
    },
    {
-    "url": "https://cdn.sanity.io/images/ksjgifw0/production/53d409ebdfeaa3b77b781eeb09ade7f1add36501-2400x1395.jpg",
-    "dims": [
-     2400,
-     1395
-    ]
-   },
-   {
     "url": "https://cdn.sanity.io/images/ksjgifw0/production/6d8607b7a6de72998ef74e8f9a9b7b86863c767e-1920x2400.jpg",
     "dims": [
      1920,
      2400
+    ]
+   },
+   {
+    "url": "https://cdn.sanity.io/images/ksjgifw0/production/53d409ebdfeaa3b77b781eeb09ade7f1add36501-2400x1395.jpg",
+    "dims": [
+     2400,
+     1395
     ]
    },
    {
