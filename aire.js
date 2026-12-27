@@ -634,20 +634,28 @@
       on(idx, 'mouseleave', function () { fl.classList.remove('on'); });
     }
 
-    /* ---------- palabra de portada: AIRE que se desarma con el cursor ----------
-       La palabra se ve entera y nítida. Los fragmentos cerca del cursor (radio ≈ 20% de la altura de letra) se desprenden: se alejan del mouse,
-       suben un poco, siguen la dirección del movimiento y se vuelven bocanadas blancas difusas.
-       Flotan ≈ 1 s y vuelven despacio (≈ 2,4 s) a su lugar. El resto de la palabra queda nítido.
-       En celular, deslizando el dedo por las letras. El loop solo corre mientras hay puntos fuera de lugar. */
+    /* ---------- palabra de portada: AIRE que se esfuma con el cursor ----------
+       La palabra se ve entera y nítida. Cerca del cursor (radio ≈ 20% de la altura de letra) se vuelve polvo fino: se aleja del mouse,
+       sube un poco, sigue la dirección del movimiento, flota ≈ 1 s y vuelve despacio (≈ 2,4 s).
+       Nunca se dibujan recortes de la letra: el polvo son motas redondas de borde difuso, y el hueco en la palabra es una máscara
+       (un punto por mota, ampliada con suavizado) que se abre y se cierra de a poco. Así no aparecen bloques ni escalones.
+       En celular, deslizando el dedo por las letras. El loop solo corre mientras hay motas fuera de lugar. */
     var hero = q('.a-hero'), cv = q('.a-dots'), ctx = cv.getContext('2d');
-    var D = { W: 0, H: 0, dpr: 1, n: 0, raf: 0, vis: true, R: 40, gap: 4, off: null, mx: -1e4, my: -1e4, pvx: 0, pvy: 0, last: 0, moved: 0, puff: null };
+    var D = { W: 0, H: 0, dpr: 1, n: 0, raf: 0, vis: true, R: 40, gap: 3, unit: 8, off: null, mx: -1e4, my: -1e4, pvx: 0, pvy: 0, last: 0, moved: 0, puff: null };
     var FLOAT = 1.0, BACK = 2.4;
     function puffSprite() {
-      var c = document.createElement('canvas'), s = 64; c.width = c.height = s;
+      var c = document.createElement('canvas'), s = 32; c.width = c.height = s;
       var g = c.getContext('2d'), gr = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
-      gr.addColorStop(0, 'rgba(255,255,255,0.9)'); gr.addColorStop(0.45, 'rgba(255,255,255,0.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      for (var i = 0; i <= 8; i++) { var r = i / 8, v = 1 - r * r; gr.addColorStop(r, 'rgba(255,255,255,' + (v * v).toFixed(3) + ')'); }
       g.fillStyle = gr; g.fillRect(0, 0, s, s);
       return c;
+    }
+    // difumina una grilla: dos pasadas de promedio de 5 en cada sentido
+    function soften(a, b, cols, rows) {
+      for (var p = 0; p < 2; p++) {
+        for (var y = 0; y < rows; y++) for (var x = 0, o = y * cols; x < cols; x++) b[o + x] = ((x > 1 ? a[o + x - 2] : 0) + (x ? a[o + x - 1] : 0) + a[o + x] + (x < cols - 1 ? a[o + x + 1] : 0) + (x < cols - 2 ? a[o + x + 2] : 0)) / 5;
+        for (var i = 0, n = cols * rows, c2 = cols * 2; i < n; i++) a[i] = ((i >= c2 ? b[i - c2] : 0) + (i >= cols ? b[i - cols] : 0) + b[i] + (i < n - cols ? b[i + cols] : 0) + (i < n - c2 ? b[i + c2] : 0)) / 5;
+      }
     }
     function measure() {
       var W = Math.round(hero.clientWidth), H = Math.round(hero.clientHeight);
@@ -657,7 +665,7 @@
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       cv.style.width = W + 'px'; cv.style.height = H + 'px';
       if (!D.puff) D.puff = puffSprite();
-      // la palabra se dibuja entera (letras nítidas) en un canvas aparte; la grilla solo define los fragmentos que se desprenden
+      // la palabra se dibuja una vez en un canvas aparte; en cada cuadro se copia de ahí
       var o = document.createElement('canvas'); o.width = cv.width; o.height = cv.height;
       var g = o.getContext('2d', { willReadFrequently: true }), word = S.hero_word || 'AIRE';
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -665,61 +673,77 @@
       var F = Math.min(100 * Math.min(W * (W < 1100 ? 0.82 : 0.6), 980) / (g.measureText(word).width || 1), H * 0.5);
       g.font = '200 ' + F + 'px ' + FONT_HERO; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
       g.fillText(word, W / 2, H / 2);
-      D.off = o;
       var m = g.measureText(word), asc = m.actualBoundingBoxAscent || F * 0.7, des = m.actualBoundingBoxDescent || 0;
       D.R = Math.max(26, (asc + des) * 0.2);
-      D.gap = Math.max(3, Math.round(F / 60));
-      var G = D.gap;
-      var x0 = Math.max(0, Math.floor(W / 2 - m.width / 2 - 4)), x1 = Math.min(W, Math.ceil(W / 2 + m.width / 2 + 4));
-      var y0 = Math.max(0, Math.floor(H / 2 - asc - 4)), y1 = Math.min(H, Math.ceil(H / 2 + des + 4));
-      var X0 = Math.floor(x0 * dpr), Y0 = Math.floor(y0 * dpr), bw = Math.max(1, Math.ceil(x1 * dpr) - X0), bh = Math.max(1, Math.ceil(y1 * dpr) - Y0);
-      var img = g.getImageData(X0, Y0, bw, bh).data, hx = [], hy = [];
-      var on1 = function (x, y) { var px = Math.floor(x * dpr) - X0, py = Math.floor(y * dpr) - Y0; return px >= 0 && py >= 0 && px < bw && py < bh && img[(py * bw + px) * 4 + 3] > 8; };
-      for (var y = y0; y < y1; y += G) for (var x = x0; x < x1; x += G) {
-        // el fragmento entra si tiene algo de letra (muestreo 3×3 dentro de la celda)
-        var hit = false;
-        for (var sy = 0.17; sy < 1 && !hit; sy += 0.33) for (var sx = 0.17; sx < 1 && !hit; sx += 0.33) if (on1(x + sx * G, y + sy * G)) hit = true;
-        if (hit) { hx.push(x + G / 2); hy.push(y + G / 2); }
+      D.unit = Math.max(3, F / 60);                      // tamaño de la bocanada, proporcional a la letra
+      var G = D.gap = Math.max(1.5, F / 190);            // separación entre motas
+      // grilla de motas sobre la palabra, con un margen de 2 para que la máscara termine en cero
+      var x0 = Math.max(0, W / 2 - m.width / 2 - 4 - 2 * G), y0 = Math.max(0, H / 2 - asc - 4 - 2 * G);
+      var cols = Math.ceil((Math.min(W, W / 2 + m.width / 2 + 4 + 2 * G) - x0) / G), rows = Math.ceil((Math.min(H, H / 2 + des + 4 + 2 * G) - y0) / G);
+      var X0 = Math.floor(x0 * dpr), Y0 = Math.floor(y0 * dpr), bw = Math.max(1, Math.ceil(cols * G * dpr)), bh = Math.max(1, Math.ceil(rows * G * dpr));
+      var img = g.getImageData(X0, Y0, bw, bh).data, sum = new Float32Array(cols * rows), k = 1 / (G * dpr);
+      for (var py = 0; py < bh; py++) {
+        var row = Math.min(rows - 1, Math.floor((py + 0.5) * k)) * cols;
+        for (var px = 0; px < bw; px++) { var al = img[(py * bw + px) * 4 + 3]; if (al) sum[row + Math.min(cols - 1, Math.floor((px + 0.5) * k))] += al; }
       }
+      // cada mota pesa según cuánta letra hay en su lugar: en los bordes son más tenues
+      var hx = [], hy = [], ci = [], w0 = [], full = 255 * G * dpr * G * dpr;
+      x0 = X0 / dpr; y0 = Y0 / dpr;
+      for (var c = 0; c < cols * rows; c++) if (sum[c] > full * 0.04) {
+        hx.push(x0 + (c % cols + 0.5) * G); hy.push(y0 + (Math.floor(c / cols) + 0.5) * G); ci.push(c); w0.push(Math.min(1, sum[c] / full));
+      }
+      // copia sin lectura frecuente: queda en la placa de video y se dibuja más rápido
+      var off = document.createElement('canvas'); off.width = cv.width; off.height = cv.height;
+      off.getContext('2d').drawImage(o, 0, 0); D.off = off;
+      var du = document.createElement('canvas'); du.width = W; du.height = H; D.dust = du; D.dctx = du.getContext('2d');
+      var mk = document.createElement('canvas'); mk.width = cols; mk.height = rows;
+      D.mask = mk; D.mctx = mk.getContext('2d'); D.mimg = D.mctx.createImageData(cols, rows);
+      D.gx = x0; D.gy = y0; D.cols = cols; D.rows = rows; D.hole = new Float32Array(cols * rows); D.tmp = new Float32Array(cols * rows);
+      D.norm = new Float32Array(cols * rows); ci.forEach(function (c) { D.norm[c] = 1; }); soften(D.norm, D.tmp, cols, rows);
       var n = hx.length;
-      D.n = n; D.hx = Float32Array.from(hx); D.hy = Float32Array.from(hy);
+      D.n = n; D.hx = Float32Array.from(hx); D.hy = Float32Array.from(hy); D.ci = Uint32Array.from(ci); D.w = Float32Array.from(w0);
       D.x = Float32Array.from(hx); D.y = Float32Array.from(hy);
       D.vx = new Float32Array(n); D.vy = new Float32Array(n); D.sx = new Float32Array(n); D.sy = new Float32Array(n);
-      D.st = new Uint8Array(n); D.t = new Float32Array(n); D.a = new Float32Array(n);
+      D.st = new Uint8Array(n); D.t = new Float32Array(n); D.a = new Float32Array(n); D.h = new Float32Array(n); D.k = new Float32Array(n);
       draw();
     }
     function draw() {
       if (!D.n) return;
-      var dpr = D.dpr, G = D.gap, n = D.n, P = D.puff, off = D.off, i;
+      var dpr = D.dpr, G = D.gap, U = D.unit, n = D.n, P = D.puff, i, any = false;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, cv.width, cv.height);
-      ctx.drawImage(off, 0, 0);                         // la palabra entera, nítida
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      // se vacía el lugar de los fragmentos que salieron
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.beginPath();
-      for (i = 0; i < n; i++) if (D.st[i]) ctx.rect(D.hx[i] - G / 2, D.hy[i] - G / 2, G, G);
-      ctx.fill();
-      ctx.globalCompositeOperation = 'source-over';
-      for (i = 0; i < n; i++) {
-        if (!D.st[i]) continue;
-        var a = D.a[i];
-        if (a > 0.5) {                                  // bocanada difusa
-          var sz = G * (1.4 + 3.4 * a);
-          ctx.globalAlpha = 0.16 + 0.24 * a;
-          ctx.drawImage(P, D.x[i] - sz / 2, D.y[i] - sz / 2, sz, sz);
-        } else {                                        // fragmento de la letra volviendo a su lugar
-          ctx.globalAlpha = 1 - a;
-          ctx.drawImage(off, (D.hx[i] - G / 2) * dpr, (D.hy[i] - G / 2) * dpr, G * dpr, G * dpr, D.x[i] - G / 2 - 0.3, D.y[i] - G / 2 - 0.3, G + 0.6, G + 0.6);
-        }
-      }
       ctx.globalAlpha = 1;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(D.off, 0, 0);                       // la palabra entera, nítida
+      // hueco difuso donde la letra se hizo polvo
+      var hole = D.hole, cols = D.cols, px = D.mimg.data;
+      hole.fill(0);
+      for (i = 0; i < n; i++) if (D.h[i] > 0) { any = true; hole[D.ci[i]] = D.h[i]; }
+      if (!any) return;
+      soften(hole, D.tmp, cols, D.rows);
+      for (i = 0; i < hole.length; i++) px[i * 4 + 3] = D.norm[i] > 0.001 ? 255 * hole[i] / D.norm[i] : 0;   // promedio solo sobre la letra: borra parejo hasta el borde
+      D.mctx.putImageData(D.mimg, 0, 0);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.drawImage(D.mask, D.gx, D.gy, cols * G, D.rows * G);
+      ctx.globalCompositeOperation = 'source-over';
+      // el polvo va en una capa a resolución simple (es difuso: no necesita más y cuesta 4 veces menos en pantallas de alta densidad).
+      // motas chicas y densas cerca de la letra, bocanadas grandes y tenues lejos
+      var dc = D.dctx;
+      dc.globalAlpha = 1; dc.clearRect(0, 0, D.W, D.H);
+      for (i = 0; i < n; i++) {
+        if (!D.h[i]) continue;
+        var a = D.a[i], sz = G * 4 + (U * 3 - G * 4) * a * D.k[i];
+        dc.globalAlpha = D.h[i] * D.w[i] * (0.34 - 0.23 * a);
+        dc.drawImage(P, D.x[i] - sz / 2, D.y[i] - sz / 2, sz, sz);
+      }
+      ctx.drawImage(D.dust, 0, 0, D.W, D.H);
     }
     var easeIO = function (u) { return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; };
     function step(now) {
       D.raf = 0;
       var dt = Math.min(0.05, (now - (D.last || now)) / 1000); D.last = now;
       var n = D.n, busy = false, R = D.R, mx = D.mx, my = D.my, push = now - D.moved < 60;
+      var f60 = dt * 60, drag = Math.pow(0.93, f60), T = now / 1000, q1 = 5 / R;   // igual de rápido en pantallas de 60 y 120 Hz
       for (var i = 0; i < n; i++) {
         var st = D.st[i];
         if (push && st !== 1) {
@@ -728,14 +752,17 @@
             var d = Math.sqrt(d2) || 1, f = 1 - d / R;
             D.vx[i] = dx / d * f * 5 + D.pvx * 0.35 + (Math.random() - 0.5) * 1.2;
             D.vy[i] = dy / d * f * 5 + D.pvy * 0.35 - 1.4 - Math.random() * 1.2;
-            D.st[i] = st = 1; D.t[i] = 0;
+            D.st[i] = st = 1; D.t[i] = -Math.random() * 0.25; D.k[i] = 0.5 + Math.random();
           }
         }
         if (st === 1) {                                   // flotando
           busy = true;
-          D.vx[i] *= 0.93; D.vy[i] = D.vy[i] * 0.93 - 0.035;
-          D.x[i] += D.vx[i] * dt * 60; D.y[i] += D.vy[i] * dt * 60;
+          // una corriente suave, igual para las motas vecinas, las lleva como humo
+          D.vx[i] = D.vx[i] * drag + Math.sin(D.y[i] * q1 + T * 1.7) * 0.035 * f60;
+          D.vy[i] = D.vy[i] * drag + (Math.cos(D.x[i] * q1 + T * 1.3) * 0.03 - 0.035) * f60;
+          D.x[i] += D.vx[i] * f60; D.y[i] += D.vy[i] * f60;
           D.a[i] = Math.min(1, D.a[i] + dt * 5);
+          D.h[i] = Math.min(1, D.h[i] + dt * 9);
           D.t[i] += dt;
           if (D.t[i] > FLOAT) { D.st[i] = 2; D.t[i] = 0; D.sx[i] = D.x[i]; D.sy[i] = D.y[i]; }
         } else if (st === 2) {                            // volviendo despacio a su lugar
@@ -744,7 +771,8 @@
           var u = Math.min(1, D.t[i] / BACK), e = easeIO(u);
           D.x[i] = D.sx[i] + (D.hx[i] - D.sx[i]) * e; D.y[i] = D.sy[i] + (D.hy[i] - D.sy[i]) * e;
           D.a[i] = 1 - e;
-          if (u >= 1) { D.st[i] = 0; D.a[i] = 0; D.x[i] = D.hx[i]; D.y[i] = D.hy[i]; }
+          D.h[i] = u < 0.7 ? 1 : 1 - easeIO((u - 0.7) / 0.3);   // al llegar, el polvo se funde con la letra nítida
+          if (u >= 1) { D.st[i] = 0; D.a[i] = 0; D.h[i] = 0; D.x[i] = D.hx[i]; D.y[i] = D.hy[i]; }
         }
       }
       draw();
