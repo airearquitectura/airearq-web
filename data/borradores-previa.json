@@ -518,17 +518,44 @@
  "mr-53": {
   "order": 7,
   "featured": true,
-  "hero": "https://cdn.sanity.io/images/ksjgifw0/production/a3af752944a48ba0f78c47d6b30fecbd47ee5b67-3000x2000.jpg",
+  "hero": "https://cdn.sanity.io/images/ksjgifw0/production/16834a7b11db3771053a9ee949a9352a97c0610b-2754x1836.jpg",
+  "cover": "https://cdn.sanity.io/images/ksjgifw0/production/93b2e97c2c2d91333cb725f6523b728d3c2166d6-3000x3760.jpg",
   "images": [
-   "https://cdn.sanity.io/images/ksjgifw0/production/cdac559b1bc9fa697cdb171d33ca9a943cdeb1a2-3000x4000.jpg",
-   "https://cdn.sanity.io/images/ksjgifw0/production/586c74d96f75437ead568367a33de848978ea2b6-3000x4000.jpg",
-   "https://cdn.sanity.io/images/ksjgifw0/production/906bee00af693c42dff05cdc97d57f2d76191617-3000x4000.jpg",
-   "https://cdn.sanity.io/images/ksjgifw0/production/29ca63be7b965efc4a3377ad96f9585e7a3f3ff5-3000x4000.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/9a4a21c1ca5abb728f24045a617b644d994e9797-3000x3580.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/ef28cfb80933c1f29f3a5125a15c559bd793a1bd-2925x3200.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/8bbf180a83dbe1da32ca563b2bd5b2fc105cbf51-3000x4000.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/b275928f9c026bf08f4aad9755d7110cdeea7ca0-3000x3300.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/93b2e97c2c2d91333cb725f6523b728d3c2166d6-3000x3760.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/8274181a40ffcc05b869feb93f6849f3e3f46a82-2754x3200.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/b5dd65fc870a45f50d0f2e45c729067c91cb2216-3000x3600.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/c864bdbe701159fcd98bc2a793785f60ba541bdc-3000x3600.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/278b9ccd6658a1184207cf897281b7efdf5d6e22-2445x3720.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/a4727d873fad38f002f057f194578eb37fd49484-3000x3880.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/eb0d814f2d15389c3de2d7c8a8602dbbb0b23ae6-3000x4000.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/42efae1bd5573e14f3c553b70abb5f859a0fefbc-3000x3720.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/1310f4b61e37841bf0140b50710194651d033e82-2016x2800.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/57db17cf2af6e0e9800f0e79940c8507cc6404b7-3000x2812.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/b69e649adcec2f3e8d96836b95634b58a0da40c1-3000x4000.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/27e42750a5453132b1b9f8da5bb2caca1d90a422-2625x3720.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/224561b5beaba7dabe4e7b6d1564ed0e80cdea4d-3000x3480.jpg",
    "https://cdn.sanity.io/images/ksjgifw0/production/af59b63727ba1e244c5b01ff1f85fa1aedef8b93-4808x3219.jpg",
    "https://cdn.sanity.io/images/ksjgifw0/production/b035f28efb45a4e1990290dc135fb955c786f7a4-4147x1831.jpg",
    "https://cdn.sanity.io/images/ksjgifw0/production/66831964ac853feb8ac68ce8d445bbb1d2dd0744-1850x2304.jpg"
   ],
   "cats": [
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
    "Terminado",
    "Terminado",
    "Terminado",
@@ -540,7 +567,11 @@
   "dims": [
    [
     3000,
-    4000
+    3580
+   ],
+   [
+    2925,
+    3200
    ],
    [
     3000,
@@ -548,11 +579,59 @@
    ],
    [
     3000,
-    4000
+    3300
+   ],
+   [
+    3000,
+    3760
+   ],
+   [
+    2754,
+    3200
+   ],
+   [
+    3000,
+    3600
+   ],
+   [
+    3000,
+    3600
+   ],
+   [
+    2445,
+    3720
+   ],
+   [
+    3000,
+    3880
    ],
    [
     3000,
     4000
+   ],
+   [
+    3000,
+    3720
+   ],
+   [
+    2016,
+    2800
+   ],
+   [
+    3000,
+    2812
+   ],
+   [
+    3000,
+    4000
+   ],
+   [
+    2625,
+    3720
+   ],
+   [
+    3000,
+    3480
    ],
    [
     4808,
