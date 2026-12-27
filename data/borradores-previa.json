@@ -179,6 +179,7 @@
   "order": 2,
   "featured": true,
   "hero": "https://cdn.sanity.io/images/ksjgifw0/production/5daa8ce335ba71ab06b53c59fc14a65e9b463d11-1700x1062.jpg",
+  "cover": "https://cdn.sanity.io/images/ksjgifw0/production/ccf8cb18b524b486155f9e310280b0c5b30de3e4-1000x1250.jpg",
   "images": [
    "https://cdn.sanity.io/images/ksjgifw0/production/1083ecb04efbecf6e1010688a28b380ed81e88c9-960x1280.jpg",
    "https://cdn.sanity.io/images/ksjgifw0/production/1039c39affc5f3a59dd30c1645333b6143d9848f-960x1280.jpg",
