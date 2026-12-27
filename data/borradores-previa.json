@@ -225,10 +225,287 @@
   ]
  },
  "mr-263": {
-  "order": 3
+  "order": 3,
+  "title": "Country Mi Refugio 263 · Baños y Cocina",
+  "description": "Reforma y ampliación de cocina, lavadero, baños y placares. Muebles en madera maciza.",
+  "cover": "https://cdn.sanity.io/images/ksjgifw0/production/16cb1f4a0be64a517157ba7d6def13c0e8c3ccaf-3648x5472.jpg",
+  "planos": [
+   {
+    "title": "Planta alta",
+    "url": "https://cdn.sanity.io/files/ksjgifw0/production/d7b97907b7a75838088e8ae0b8959b5a462b0aee.pdf"
+   },
+   {
+    "title": "Planta baja",
+    "url": "https://cdn.sanity.io/files/ksjgifw0/production/97fc9eb4d1d937b3afd822dfd142af166cbb0e25.pdf"
+   }
+  ],
+  "images": [
+   "https://cdn.sanity.io/images/ksjgifw0/production/71ccb93aabac145d71ddcfe79147583369345be5-3400x3091.png",
+   "https://cdn.sanity.io/images/ksjgifw0/production/d2c76b109db6e82554390485120655f2a507031c-3200x2980.png",
+   "https://cdn.sanity.io/images/ksjgifw0/production/c1b4c6a380a64bfcd45597503ce8f6fc92e44b9c-5472x3648.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/12b142b09de660429c81bfe2e0594b0701fdcba1-3648x5472.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/1d9d46f53a20ab7ab53773628b126615490be153-3648x5472.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/a59edac12124daa0a01d3ade9af84c1437ce7313-3648x5472.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/6d45741cccee50b1bd2b55813706497e1916b023-3648x5472.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/d38538d2ffda99f3c0a05821a43e3ca30540d402-3648x5472.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/200462a3ffd73a9764e86f61e1cd750820947e54-3648x5472.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/23161929515592be6d1bc9e2118e993b4a40931b-3648x5472.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/fcbbc97e6b4f462370f74bd7423fd0b26c57a0ea-5472x3648.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/7596ed6007e5967ee03ba897e82bd65fb8554962-3648x5472.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/4b8f1f6b23f407fbdf23d122aa512ead5d2ee58a-3648x5472.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/4a127926e832fa6b21ca22a25c2cfd746eba1c55-3648x5472.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/3e30ebc7626f9aebd3db7f25ddff8bf2d6071ab4-3648x5472.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/ca085932f72aaec99ce76e2d0e4cf643a34f3b41-3648x5472.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/94f7f01be9a2962801288b529b4cd1d64e642045-3648x5472.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/0a61c472a96241b2794824d0ed53bd5211976a98-3648x5472.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/baf8d0ec3f41b92317d9d0c322fd7264a7076cf5-5472x3648.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/16cb1f4a0be64a517157ba7d6def13c0e8c3ccaf-3648x5472.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/ac0462c6e210aab92393eb8d2896015d9c1606f3-3648x5472.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/6d96c51fe156ec009d6107da6d39c94761b62fce-3648x5472.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/bf25105420d61dd95b5467e4abcfe4cac9e4e856-3648x5472.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/f53bc2d4f602f0a7b8fec31af6ed943df02c90b6-3648x5472.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/aa1ce01eabca95eed99e4e0c4554622232896f3b-3648x5472.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/2bbca0b2083bd89ede0f9fddf9b7bcd51932e0b2-3648x5472.jpg"
+  ],
+  "cats": [
+   "Dibujo",
+   "Dibujo",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado"
+  ],
+  "dims": [
+   [
+    3400,
+    3091
+   ],
+   [
+    3200,
+    2980
+   ],
+   [
+    5472,
+    3648
+   ],
+   [
+    3648,
+    5472
+   ],
+   [
+    3648,
+    5472
+   ],
+   [
+    3648,
+    5472
+   ],
+   [
+    3648,
+    5472
+   ],
+   [
+    3648,
+    5472
+   ],
+   [
+    3648,
+    5472
+   ],
+   [
+    3648,
+    5472
+   ],
+   [
+    5472,
+    3648
+   ],
+   [
+    3648,
+    5472
+   ],
+   [
+    3648,
+    5472
+   ],
+   [
+    3648,
+    5472
+   ],
+   [
+    3648,
+    5472
+   ],
+   [
+    3648,
+    5472
+   ],
+   [
+    3648,
+    5472
+   ],
+   [
+    3648,
+    5472
+   ],
+   [
+    5472,
+    3648
+   ],
+   [
+    3648,
+    5472
+   ],
+   [
+    3648,
+    5472
+   ],
+   [
+    3648,
+    5472
+   ],
+   [
+    3648,
+    5472
+   ],
+   [
+    3648,
+    5472
+   ],
+   [
+    3648,
+    5472
+   ],
+   [
+    3648,
+    5472
+   ]
+  ]
  },
  "mr-199": {
-  "order": 4
+  "order": 4,
+  "planos": [
+   {
+    "title": "Planta",
+    "url": "https://cdn.sanity.io/files/ksjgifw0/production/f6dee56cd32fb915ffae164532ab5cd80b17b8c2.pdf"
+   }
+  ],
+  "images": [
+   "https://cdn.sanity.io/images/ksjgifw0/production/2d67d65aa01e886962c8e4c4d84b8595b8525c94-5472x3648.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/e6d9293ea12db0288466a0dcb45eac533873674d-5472x3648.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/0ddd30658da1bbd874daa241ed86c787489312d5-3648x5472.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/fe5b68b184d29c683d98d3656f8be94bcbfaaf16-5472x3648.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/a8fd017a9ddd2189034c4470ee533220ebfe852b-5472x3648.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/3ea041dc507bc2bd6ab07b4b0a17e3767bdee263-5472x3648.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/f2e43cc73784f226563f08fb3a87314415663a43-5472x3648.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/0b1919a03aae676e2a021dd6f32e5630048d3321-5472x3648.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/200bf596f6df93ba9c280f26081649720fcdbf2e-3648x5472.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/7f4bb705b9b37ee0371998c76b9f16200f6df3c8-5472x3648.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/8e01850652c0b79ddee6132984571eccfb6af2ed-5472x3648.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/895e97ce75df66ae54daee02d7ef7681af00d9c1-5472x3648.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/9360720251a5e455abb10b56fd4579408c1f3ed9-5472x3648.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/a8c9c79821f8f4e8e130e98bdd97396805269246-5472x3648.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/040c47ec8a1dd0279125c67692ffaa5a985a2a1d-3000x4591.png"
+  ],
+  "cats": [
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Dibujo"
+  ],
+  "dims": [
+   [
+    5472,
+    3648
+   ],
+   [
+    5472,
+    3648
+   ],
+   [
+    3648,
+    5472
+   ],
+   [
+    5472,
+    3648
+   ],
+   [
+    5472,
+    3648
+   ],
+   [
+    5472,
+    3648
+   ],
+   [
+    5472,
+    3648
+   ],
+   [
+    5472,
+    3648
+   ],
+   [
+    3648,
+    5472
+   ],
+   [
+    5472,
+    3648
+   ],
+   [
+    5472,
+    3648
+   ],
+   [
+    5472,
+    3648
+   ],
+   [
+    5472,
+    3648
+   ],
+   [
+    5472,
+    3648
+   ],
+   [
+    3000,
+    4591
+   ]
+  ]
  },
  "northfield": {
   "order": 5
@@ -241,7 +518,55 @@
  "mr-53": {
   "order": 7,
   "featured": true,
-  "hero": "https://cdn.sanity.io/images/ksjgifw0/production/a3af752944a48ba0f78c47d6b30fecbd47ee5b67-3000x2000.jpg"
+  "hero": "https://cdn.sanity.io/images/ksjgifw0/production/a3af752944a48ba0f78c47d6b30fecbd47ee5b67-3000x2000.jpg",
+  "images": [
+   "https://cdn.sanity.io/images/ksjgifw0/production/cdac559b1bc9fa697cdb171d33ca9a943cdeb1a2-3000x4000.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/586c74d96f75437ead568367a33de848978ea2b6-3000x4000.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/906bee00af693c42dff05cdc97d57f2d76191617-3000x4000.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/29ca63be7b965efc4a3377ad96f9585e7a3f3ff5-3000x4000.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/af59b63727ba1e244c5b01ff1f85fa1aedef8b93-4808x3219.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/b035f28efb45a4e1990290dc135fb955c786f7a4-4147x1831.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/66831964ac853feb8ac68ce8d445bbb1d2dd0744-1850x2304.jpg"
+  ],
+  "cats": [
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Dibujo",
+   "Dibujo",
+   "Dibujo"
+  ],
+  "dims": [
+   [
+    3000,
+    4000
+   ],
+   [
+    3000,
+    4000
+   ],
+   [
+    3000,
+    4000
+   ],
+   [
+    3000,
+    4000
+   ],
+   [
+    4808,
+    3219
+   ],
+   [
+    4147,
+    1831
+   ],
+   [
+    1850,
+    2304
+   ]
+  ]
  },
  "housing": {
   "hero": "https://cdn.sanity.io/images/ksjgifw0/production/35bee8a1541304773ce06e9038083c96115fa720-2000x1125.jpg",
@@ -434,5 +759,104 @@
  },
  "mr-110": {
   "order": 11
+ },
+ "mr-263-living-y-galeria": {
+  "slug": "mr-263-living-y-galeria",
+  "order": 3.5,
+  "title": "Country Mi Refugio 263 · Living y Galería",
+  "year": "2025",
+  "category": "Residencial",
+  "location": "Mi Refugio, Canning",
+  "area": null,
+  "status": "Obra terminada",
+  "team": "Aire",
+  "featured": true,
+  "description": "Reforma de living, comedor y galería. Biblioteca de madera y revestimientos de travertino, con una escalera escultórica como centro del proyecto.",
+  "hero": "https://cdn.sanity.io/images/ksjgifw0/production/3c547833b71fa2cefe12989dccc28b3f90b4b705-3200x2400.jpg",
+  "cover": "https://cdn.sanity.io/images/ksjgifw0/production/eab42931b26a780a08195833ccad1874f3f3fdcf-2400x3200.jpg",
+  "planos": [
+   {
+    "title": "Planta baja",
+    "url": "https://cdn.sanity.io/files/ksjgifw0/production/2f446bfac34451bb245f42f18fae77fd3ec44bcb.pdf"
+   }
+  ],
+  "images": [
+   "https://cdn.sanity.io/images/ksjgifw0/production/bdab6f6d07c6109b90cac6ee57860ff32274c6b6-3600x2652.png",
+   "https://cdn.sanity.io/images/ksjgifw0/production/3c547833b71fa2cefe12989dccc28b3f90b4b705-3200x2400.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/eab42931b26a780a08195833ccad1874f3f3fdcf-2400x3200.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/ea660395529bc1879fa899de8613b83fabf912f0-2400x3200.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/67920111245802d44a9cd6b2bdaad709d75c0774-3200x2400.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/93c2ff4fc1992efc17fe2622549607bca21eb84a-2400x3200.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/d03198f32c30d9c80544c4407951f5b424fd6cf5-2400x3200.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/7f425beaf32ad5476bd9eba673fbfd3456255ea3-2400x3200.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/ee178f1d1ae6c1be2e99b6e63989a6324e939826-3200x2400.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/710b7b2fdbba6c251b87cc30005f104615b77a56-2400x3200.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/1c6cefcc24d586a70b1e5741cf336e5a5ddb4f59-2400x3200.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/1c5cfd4727f48f25cfc940279b5aac6220729dd6-2400x3200.jpg"
+  ],
+  "cats": [
+   "Dibujo",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado"
+  ],
+  "dims": [
+   [
+    3600,
+    2652
+   ],
+   [
+    3200,
+    2400
+   ],
+   [
+    2400,
+    3200
+   ],
+   [
+    2400,
+    3200
+   ],
+   [
+    3200,
+    2400
+   ],
+   [
+    2400,
+    3200
+   ],
+   [
+    2400,
+    3200
+   ],
+   [
+    2400,
+    3200
+   ],
+   [
+    3200,
+    2400
+   ],
+   [
+    2400,
+    3200
+   ],
+   [
+    2400,
+    3200
+   ],
+   [
+    2400,
+    3200
+   ]
+  ]
  }
 }

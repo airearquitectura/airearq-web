@@ -84,7 +84,9 @@ async function fromSanity(S) {
   // solo vista previa (netlify.toml, deploy-preview): superpone los cambios que en Sanity siguen en borrador
   if (process.env.BORRADORES_PREVIA) {
     const drafts = JSON.parse(read('data/borradores-previa.json'));
+    const live = P.map(slug);
     P.forEach((p) => Object.assign(p, drafts[slug(p)]));
+    Object.keys(drafts).filter((k) => !live.includes(k)).forEach((k) => P.push(drafts[k])); // proyectos nuevos
   }
 
   const SITE = String(process.env.URL || S.site_url || '').replace(/\/+$/, '');
