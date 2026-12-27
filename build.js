@@ -45,7 +45,7 @@ async function fromSanity(S) {
       "cats": images[].categoria,
       "dims": images[].asset->metadata.dimensions{width, height},
       "planos": planos[]{title, "url": asset->url},
-      "antes": antes[]{"antes": asset->url, "despues": despues.asset->url, "dims": asset->metadata.dimensions{width, height}}
+      "antes": antes[]{"url": asset->url, "dims": asset->metadata.dimensions{width, height}}
     }
   }`);
   // api (no apicdn): el build corre justo después de publicar y necesita el dato fresco
@@ -68,7 +68,7 @@ async function fromSanity(S) {
       cats: keep.map((k) => (p.cats || [])[k] || 'Foto'),
       dims: keep.map((k) => { const d = (p.dims || [])[k]; return d ? [d.width, d.height] : null; }),
       planos: (p.planos || []).filter((d) => d && d.url),
-      antes: (p.antes || []).filter((d) => d && d.antes).map((d) => Object.assign({}, d, { dims: d.dims ? [d.dims.width, d.dims.height] : null }))
+      antes: (p.antes || []).filter((d) => d && d.url).map((d) => ({ url: d.url, dims: d.dims ? [d.dims.width, d.dims.height] : null }))
     });
   });
 }
