@@ -1,11 +1,11 @@
 {
  "cdc-340": {
   "order": 1,
-  "hero": "https://cdn.sanity.io/images/ksjgifw0/production/737981cb93395aba307e397b9c53f78447622992-1568x1176.jpg",
+  "hero": "https://cdn.sanity.io/images/ksjgifw0/production/4bc4c395d588ed85b64cbdbffa527c9f66bf46e9-3136x2352.jpg",
   "images": [
    "https://cdn.sanity.io/images/ksjgifw0/production/adef8394468d39aef366eedb1a746eb928c65c92-1600x1200.jpg",
    "https://cdn.sanity.io/images/ksjgifw0/production/58b5b2fc2d45c27d0dfcefda2b344f4b3e68f44d-1118x1491.jpg",
-   "https://cdn.sanity.io/images/ksjgifw0/production/737981cb93395aba307e397b9c53f78447622992-1568x1176.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/4bc4c395d588ed85b64cbdbffa527c9f66bf46e9-3136x2352.jpg",
    "https://cdn.sanity.io/images/ksjgifw0/production/f71b25d5589bb0b88debbd89d397ed803aa5885c-1131x1505.jpg",
    "https://cdn.sanity.io/images/ksjgifw0/production/5686b762c6264b763b58d7fe0f7a0ef35c36b3e2-1200x1599.jpg",
    "https://cdn.sanity.io/images/ksjgifw0/production/182b375ad11b3e62597c47ec1bbb5bea1ff6a650-1500x2000.jpg",
@@ -56,8 +56,8 @@
     1491
    ],
    [
-    1568,
-    1176
+    3136,
+    2352
    ],
    [
     1131,
@@ -132,7 +132,7 @@
  "la-casa": {
   "order": 2,
   "featured": true,
-  "hero": "https://cdn.sanity.io/images/ksjgifw0/production/ba01d21be29a30c61b86ee073d0980f575542116-768x512.jpg",
+  "hero": "https://cdn.sanity.io/images/ksjgifw0/production/eb7fe79fe9adc419533bfff4ec61b9759698aa3c-1536x1024.jpg",
   "images": [
    "https://cdn.sanity.io/images/ksjgifw0/production/1083ecb04efbecf6e1010688a28b380ed81e88c9-960x1280.jpg",
    "https://cdn.sanity.io/images/ksjgifw0/production/1039c39affc5f3a59dd30c1645333b6143d9848f-960x1280.jpg",
@@ -322,12 +322,12 @@
    "https://cdn.sanity.io/images/ksjgifw0/production/246dd1adf848a09902107d663d6ad51bac90bac8-2480x3509.jpg",
    "https://cdn.sanity.io/images/ksjgifw0/production/3288ca1758de0481e64a3fa0851366a64f945bc3-3509x1667.png",
    "https://cdn.sanity.io/images/ksjgifw0/production/f65509cd0382de4b01b33fff8bba48b53ae37386-3509x1667.png",
-   "https://cdn.sanity.io/images/ksjgifw0/production/d1c383a738752d4c35984d18117628db06b131bb-1024x1024.png",
-   "https://cdn.sanity.io/images/ksjgifw0/production/fd46d74d52f1f9808879ead6ad1523faff791b82-1120x895.png",
-   "https://cdn.sanity.io/images/ksjgifw0/production/944b84b10927cf19425373c92b656e2b1d6c1a61-1152x864.png",
-   "https://cdn.sanity.io/images/ksjgifw0/production/ff0a7819e007eb7f2bf012f3d6c59e88a1bc4ecc-1120x895.png",
-   "https://cdn.sanity.io/images/ksjgifw0/production/ea429ee526177a6e2f9a6923757c575d4d08fb30-1120x895.png",
-   "https://cdn.sanity.io/images/ksjgifw0/production/fb3aeb8469ea62bf0e3fac324f9f81b470b3396f-1024x1024.png",
+   "https://cdn.sanity.io/images/ksjgifw0/production/8acd21749f11c192718ae4f469ef0106b56215f1-2048x2048.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/8b87907ff358f5ebf8b20ac16fcb16652cd0fa9c-2240x1790.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/f21ade9332518665c45c53888586a5a7af61c466-2304x1728.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/95f4ae9c6f893652ceb13ffc849f388f3c11912c-2240x1790.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/a5ea91f3554885cf109393c5d56200984857f61d-2240x1790.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/6d8c15c8fee2b91cc812af38fa64b6e9eb2070b0-2048x2048.jpg",
    "https://cdn.sanity.io/images/ksjgifw0/production/b78abfe6ea9558dd0829cf6d0043a134abaeb378-2496x1680.jpg",
    "https://cdn.sanity.io/images/ksjgifw0/production/4fc9fef3470a35ec0556194257d15e4af077243d-1537x1023.png",
    "https://cdn.sanity.io/images/ksjgifw0/production/f5e3fe15100b64b639bc75011e34168b66834ea4-1536x1024.png",
@@ -375,28 +375,28 @@
     1667
    ],
    [
-    1024,
-    1024
+    2048,
+    2048
    ],
    [
-    1120,
-    895
+    2240,
+    1790
    ],
    [
-    1152,
-    864
+    2304,
+    1728
    ],
    [
-    1120,
-    895
+    2240,
+    1790
    ],
    [
-    1120,
-    895
+    2240,
+    1790
    ],
    [
-    1024,
-    1024
+    2048,
+    2048
    ],
    [
     2496,
