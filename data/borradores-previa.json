@@ -1294,5 +1294,86 @@
     1888
    ]
   ]
+ },
+ "oficinas-sojnut": {
+  "slug": "oficinas-sojnut",
+  "order": 5.5,
+  "title": "Oficinas Sojnut",
+  "year": "2026",
+  "category": "Institucional",
+  "location": "CABA, Once",
+  "area": "384 m²",
+  "status": "En obra",
+  "team": "Aire",
+  "featured": false,
+  "description": "Reforma interior de un piso de oficinas. Salas vidriadas, puestos abiertos y una sala de reuniones divisible, con madera clara y cielorrasos azules que ordenan el recorrido.",
+  "hero": "https://cdn.sanity.io/images/ksjgifw0/production/744d004507e3af1d9d99497bbc47391c698643bd-2560x1440.jpg",
+  "cover": "https://cdn.sanity.io/images/ksjgifw0/production/ab9b0bf8bc613c7b00c016b916dee74ceff842a3-1380x1725.jpg",
+  "planos": [
+   {
+    "title": "Planta",
+    "url": "https://cdn.sanity.io/files/ksjgifw0/production/5246bfb18cf99e79fb0fa6c2c2f0250a76231481.pdf"
+   }
+  ],
+  "images": [
+   "https://cdn.sanity.io/images/ksjgifw0/production/98a00c68f7a21ee50fc790146aee86e74ece9495-2560x1725.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/6e63e5de01a969afa55b80a63242aff26d0bf534-2528x1684.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/6c3c54901362f8d9cef79d408bbe14659c865aac-2560x1716.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/aaed2553e700cfa924821f73e3969dea0cf65ee1-2528x1651.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/cbf92d10f44f9a0be98a55bbe3265fc7284b01db-2481x1710.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/435f2ded82d0655170ae40c9920590ceb038d388-2551x1632.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/c223a79adc0aaac5dfb075e86986a4a4f4360c89-2528x1684.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/8c083e38a537cceb41900237baf4979bfb5238b3-2560x1725.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/07763b0cd6a72151107c36438f2fdcdde0ff4f0e-3000x2168.png"
+  ],
+  "cats": [
+   "Render",
+   "Render",
+   "Render",
+   "Render",
+   "Render",
+   "Render",
+   "Render",
+   "Render",
+   "Dibujo"
+  ],
+  "dims": [
+   [
+    2560,
+    1725
+   ],
+   [
+    2528,
+    1684
+   ],
+   [
+    2560,
+    1716
+   ],
+   [
+    2528,
+    1651
+   ],
+   [
+    2481,
+    1710
+   ],
+   [
+    2551,
+    1632
+   ],
+   [
+    2528,
+    1684
+   ],
+   [
+    2560,
+    1725
+   ],
+   [
+    3000,
+    2168
+   ]
+  ]
  }
 }
