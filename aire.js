@@ -268,11 +268,12 @@
       var prog = /progreso|proceso/i.test(p.status || '');
       var right = prog
         ? '<div class="a-ph a-prog"><div class="a-prog-t"><b>' + esc(p.title) + '</b><span>' + meta + '</span><span class="a-prog-b">En proceso</span></div></div>'
-        : '<div class="a-ph"><img' + CARD(i2, false) + ' alt="" loading="lazy" decoding="async" width="900" height="1125">' +
-          '<div class="a-card-info" aria-hidden="true"><b>' + esc(p.title) + '</b><span>' + meta + '</span></div></div>';
+        : '<div class="a-ph"><img' + CARD(i2, false) + ' alt="" loading="lazy" decoding="async" width="900" height="1125"></div>';
+      // al pasar el mouse, el nombre tapa el plano de la izquierda y la foto queda a la vista (en proceso ya se lee a la derecha)
+      var info = prog ? '' : '<div class="a-card-info" aria-hidden="true"><b>' + esc(p.title) + '</b><span>' + meta + '</span></div>';
       return '<a class="a-card' + (prog ? ' prog" data-cursor="En proceso' : '') + '" href="' + (routing ? projPath(p) : '#') + '" data-p="' + i + '">' +
         '<div class="a-pair">' +
-          '<div class="a-ph' + (ct[kd] === 'Dibujo' ? ' dib' : '') + '"><img' + CARD(i1, ct[kd] === 'Dibujo') + ' alt="' + esc(p.title) + ', imagen principal" loading="lazy" decoding="async" width="900" height="1125"></div>' +
+          '<div class="a-ph' + (ct[kd] === 'Dibujo' ? ' dib' : '') + '"><img' + CARD(i1, ct[kd] === 'Dibujo') + ' alt="' + esc(p.title) + ', imagen principal" loading="lazy" decoding="async" width="900" height="1125">' + info + '</div>' +
           right +
         '</div>' +
         '<div class="a-cap"><b>' + esc(p.title) + '</b> <span>' + meta + '</span></div></a>';
