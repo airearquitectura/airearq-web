@@ -1475,5 +1475,55 @@
     2168
    ]
   ]
+ },
+ "plaza-mi-refugio": {
+  "slug": "plaza-mi-refugio",
+  "order": 5.7,
+  "title": "Plaza Mi Refugio",
+  "year": "2026",
+  "category": "Institucional",
+  "location": "Mi Refugio, Canning",
+  "status": "En obra",
+  "team": "Aire",
+  "featured": false,
+  "description": "Espacio común al aire libre. Un banco continuo de hormigón acompaña la barranca, con mesas de metal rojo, canteros de gramíneas y velas tensadas que dan sombra.",
+  "hero": "https://cdn.sanity.io/images/ksjgifw0/production/d30d7a882941bb58f2711d8a55f2c6d4a7863654-3000x1692.jpg",
+  "cover": "https://cdn.sanity.io/images/ksjgifw0/production/e3fdcc701e437afd47b192cea889b960b5edb43e-1269x1692.jpg",
+  "planos": [
+   {
+    "title": "Planta",
+    "url": "https://cdn.sanity.io/files/ksjgifw0/production/72d3fce282cd033503837ede1a00a439b9ce1b3a.pdf"
+   }
+  ],
+  "images": [
+   "https://cdn.sanity.io/images/ksjgifw0/production/d30d7a882941bb58f2711d8a55f2c6d4a7863654-3000x1692.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/90d818270933672681d91c0b015267a2b61bf6da-3000x1689.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/43bcdeb15ad060cf8601cd13771213118344f74c-3000x1688.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/331275c693913de094c270e913a10b2048636439-3400x1693.png"
+  ],
+  "cats": [
+   "Render",
+   "Render",
+   "Render",
+   "Dibujo"
+  ],
+  "dims": [
+   [
+    3000,
+    1692
+   ],
+   [
+    3000,
+    1689
+   ],
+   [
+    3000,
+    1688
+   ],
+   [
+    3400,
+    1693
+   ]
+  ]
  }
 }
