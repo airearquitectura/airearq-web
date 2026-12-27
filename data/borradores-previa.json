@@ -132,7 +132,67 @@
  "la-casa": {
   "order": 2,
   "featured": true,
-  "hero": "https://cdn.sanity.io/images/ksjgifw0/production/a64a8eaf0b6ae55c415898017c099d68acf61276-960x640.jpg"
+  "hero": "https://cdn.sanity.io/images/ksjgifw0/production/243811dcc489dea0a43b0411e3f6e0e5ab7f4b42-1200x800.jpg",
+  "images": [
+   "https://cdn.sanity.io/images/ksjgifw0/production/1083ecb04efbecf6e1010688a28b380ed81e88c9-960x1280.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/9afc86c18833339de0376f616b27890bf4382736-725x967.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/85c957403dc9bfcdfc5f45be11d754e822f06356-1200x1360.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/bfa3ca33bc602cecb8e19e9fb8b38c4087717be1-750x1000.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/f5b4b56c92f6bd615246b7cc146c60ed7f9620f1-960x1280.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/81e71b5ca47d472f9023782cc1d15a59af1d2284-3000x4000.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/d644e9be71d24a3a72862862a28a79469ddbc066-3000x4000.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/a38729ab5e9968c0ccaf97b4e50af65fff8cc69c-3000x4000.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/bf81b22200affede69c251abeafee325c66e39e4-4590x1540.jpg"
+  ],
+  "cats": [
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "En obra",
+   "En obra",
+   "Dibujo"
+  ],
+  "dims": [
+   [
+    960,
+    1280
+   ],
+   [
+    725,
+    967
+   ],
+   [
+    1200,
+    1360
+   ],
+   [
+    750,
+    1000
+   ],
+   [
+    960,
+    1280
+   ],
+   [
+    3000,
+    4000
+   ],
+   [
+    3000,
+    4000
+   ],
+   [
+    3000,
+    4000
+   ],
+   [
+    4590,
+    1540
+   ]
+  ]
  },
  "mr-263": {
   "order": 3
