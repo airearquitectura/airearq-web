@@ -66,17 +66,18 @@
     if (routing) root.classList.add('pub');   // sitio publicado: la página ocupa al menos una pantalla (pie abajo)
     if (finePointer) root.classList.add('has-cursor');
 
-    /* ---------- slides de portada: foto principal de los proyectos marcados (o de todos) ---------- */
-    var withImg = P.filter(function (p) { return p.images && p.images[0]; });
-    var feat = withImg.filter(function (p) { return p.featured; });
+    /* ---------- slides de portada: solo fotos de obras terminadas, nunca renders ni dibujos ---------- */
     // categorías de imagen: Terminado, En obra, Render, Dibujo ("Foto" = Terminado, datos viejos)
     var isDone = function (c) { return c === 'Terminado' || c === 'Foto' || !c; };
-    var firstPhoto = function (p) { var c = p.cats || [], k; for (k = 0; k < p.images.length; k++) if (isDone(c[k])) return p.images[k]; for (k = 0; k < p.images.length; k++) if (c[k] !== 'Dibujo') return p.images[k]; return p.images[0]; };
-    // portada: si algún proyecto tiene "portada horizontal", el hero muestra solo esos (marcados en portada); si no, como antes
-    var withHero = P.filter(function (p) { return p.hero; });
-    var heroSet = withHero.length ? (withHero.filter(function (p) { return p.featured; }).length ? withHero.filter(function (p) { return p.featured; }) : withHero) : null;
-    var slides = heroSet ? heroSet.map(function (p) { return { img: p.hero, proj: P.indexOf(p) }; })
-      : (feat.length ? feat : withImg).map(function (p) { return { img: firstPhoto(p), proj: P.indexOf(p) }; });
+    var firstPhoto = function (p) { var c = p.cats || [], im = p.images || [], k; for (k = 0; k < im.length; k++) if (isDone(c[k])) return im[k]; return ''; };
+    // portada horizontal del proyecto; si esa misma imagen está en la galería como Render, Dibujo o En obra, no se usa
+    var heroPhoto = function (p) { var k = p.hero ? (p.images || []).indexOf(p.hero) : -1; return p.hero && (k < 0 || isDone((p.cats || [])[k])) ? p.hero : ''; };
+    var done = P.filter(function (p) { return /terminad/i.test(p.status || ''); });
+    var slidesOf = function (list, img) { return list.map(function (p) { return { img: img(p), proj: P.indexOf(p) }; }).filter(function (s) { return s.img; }); };
+    var feat = done.filter(function (p) { return p.featured; });
+    // marcadas con portada horizontal → cualquiera con portada horizontal → primera foto terminada
+    var slides = [[feat, heroPhoto], [done, heroPhoto], [feat, firstPhoto], [done, firstPhoto]]
+      .reduce(function (r, o) { return r.length ? r : slidesOf(o[0], o[1]); }, []);
     // el carrusel arranca en un orden distinto en cada visita (Fisher-Yates)
     for (var si = slides.length - 1; si > 0; si--) { var sj = Math.floor(Math.random() * (si + 1)), st = slides[si]; slides[si] = slides[sj]; slides[sj] = st; }
     // Sanity: recorte 4:5 hecho por el servidor (evita estirar renders/fotos horizontales) y más calidad en dibujos

@@ -98,12 +98,14 @@ async function fromSanity(S) {
   const studio = S.studio || 'AIRE';
   const fullName = studio + (S.studio_full ? ' — ' + S.studio_full : '');
   const baseDesc = S.seo_description || '';
-  // primera imagen del hero (misma regla que aire.js): portada horizontal si existe
   // mismo orden que aire.js: número "Orden" de Sanity; sin número, al final por año desc → estado → nombre
   const RANK = (st) => { st = (st || '').toLowerCase(); return /terminad|en obra/.test(st) ? 0 : /proceso|progreso/.test(st) ? 1 : /proyecto|propuesta/.test(st) ? 2 : 3; };
   const ORD = (p) => (typeof p.order === 'number' ? p.order : 1e9);
   P.sort((a, b) => ORD(a) - ORD(b) || (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0) || RANK(a.status) - RANK(b.status) || String(a.title).localeCompare(String(b.title), 'es', { numeric: true }));
-  const heroP = P.filter((p) => p.hero), heroF = heroP.filter((p) => p.featured);
+  // misma regla que el carrusel (aire.js): solo fotos de obras terminadas, nunca renders ni dibujos
+  const isPhoto = (c) => c === 'Terminado' || c === 'Foto' || !c;
+  const heroOk = (p) => { const k = (p.images || []).indexOf(p.hero); return !!p.hero && /terminad/i.test(p.status || '') && (k < 0 || isPhoto((p.cats || [])[k])); };
+  const heroP = P.filter(heroOk), heroF = heroP.filter((p) => p.featured);
   const firstImg = heroP.length ? [(heroF[0] || heroP[0]).hero] : (P.find((p) => p.featured && p.images && p.images[0]) || P.find((p) => p.images && p.images[0]) || {}).images;
   // portada de un proyecto para compartir: primera foto de obra terminada (nunca un plano)
   const coverOf = (p) => {
