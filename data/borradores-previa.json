@@ -1,0 +1,347 @@
+{
+ "cdc-340": {
+  "order": 1,
+  "images": [
+   "https://cdn.sanity.io/images/ksjgifw0/production/adef8394468d39aef366eedb1a746eb928c65c92-1600x1200.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/58b5b2fc2d45c27d0dfcefda2b344f4b3e68f44d-1118x1491.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/737981cb93395aba307e397b9c53f78447622992-1568x1176.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/f71b25d5589bb0b88debbd89d397ed803aa5885c-1131x1505.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/5686b762c6264b763b58d7fe0f7a0ef35c36b3e2-1200x1599.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/182b375ad11b3e62597c47ec1bbb5bea1ff6a650-1500x2000.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/c27ec94375a256c27cbb1fd6c990472889b250c4-1145x1527.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/7d2a537fa237c697e95c81e9263dcf8af11b2768-1500x2000.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/2750336eda613249c223a43823886daa6f4d7fbe-1494x1119.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/29180dd197eb8c94e7ec7e40b600379d93e366e5-1500x2000.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/be8a40737b64492aa6c9874fa73bc52912ff534f-1500x2000.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/b3efa1bf3d1885ed30be99feb6420fdbf5276964-1175x1565.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/7edec79a641e5a38b68be9905d76ee567d9c31d0-1173x1505.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/63ba06bc1b404c178858b22602e41c629915a037-1418x1063.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/39ec263ea2344e6a5f2d955b1a5a479bc15f8f2b-1500x2000.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/246e681f27af224e328988dcd7f4d50e459c4cc8-942x1255.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/f7caf0847685cb8506504751babf9a2db05aaf4e-1200x1600.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/ebbc249aa45d3d81354c546f6319e8a58ee9e8a3-3385x4720.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/224d75b371b5ce7c2fe80ca4204bff3cb11f4586-4834x3160.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/64189f878a17d0abb5866188bd4d11fad824af48-4834x3160.jpg"
+  ],
+  "cats": [
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Terminado",
+   "Dibujo",
+   "Dibujo",
+   "Dibujo"
+  ],
+  "dims": [
+   [
+    1600,
+    1200
+   ],
+   [
+    1118,
+    1491
+   ],
+   [
+    1568,
+    1176
+   ],
+   [
+    1131,
+    1505
+   ],
+   [
+    1200,
+    1599
+   ],
+   [
+    1500,
+    2000
+   ],
+   [
+    1145,
+    1527
+   ],
+   [
+    1500,
+    2000
+   ],
+   [
+    1494,
+    1119
+   ],
+   [
+    1500,
+    2000
+   ],
+   [
+    1500,
+    2000
+   ],
+   [
+    1175,
+    1565
+   ],
+   [
+    1173,
+    1505
+   ],
+   [
+    1418,
+    1063
+   ],
+   [
+    1500,
+    2000
+   ],
+   [
+    942,
+    1255
+   ],
+   [
+    1200,
+    1600
+   ],
+   [
+    3385,
+    4720
+   ],
+   [
+    4834,
+    3160
+   ],
+   [
+    4834,
+    3160
+   ]
+  ]
+ },
+ "la-casa": {
+  "order": 2,
+  "featured": true,
+  "hero": "https://cdn.sanity.io/images/ksjgifw0/production/a64a8eaf0b6ae55c415898017c099d68acf61276-960x640.jpg"
+ },
+ "mr-263": {
+  "order": 3
+ },
+ "mr-199": {
+  "order": 4
+ },
+ "northfield": {
+  "order": 5
+ },
+ "mr-223": {
+  "order": 6,
+  "featured": true,
+  "hero": "https://cdn.sanity.io/images/ksjgifw0/production/5d3cf6a2f9d7ae6b6932cb2776939eb78ca5e6e3-3000x2000.jpg"
+ },
+ "mr-53": {
+  "order": 7,
+  "featured": true,
+  "hero": "https://cdn.sanity.io/images/ksjgifw0/production/a3af752944a48ba0f78c47d6b30fecbd47ee5b67-3000x2000.jpg"
+ },
+ "housing": {
+  "hero": "https://cdn.sanity.io/images/ksjgifw0/production/35bee8a1541304773ce06e9038083c96115fa720-2000x1125.jpg",
+  "cover": "https://cdn.sanity.io/images/ksjgifw0/production/9f81e31fe02109af2f7e236144ec2321eaaeab4e-2512x1680.jpg",
+  "planos": [
+   {
+    "title": "Planta baja",
+    "url": "https://cdn.sanity.io/files/ksjgifw0/production/7266a37d0b14514b83c4dff1212ea85a95de2086.pdf"
+   },
+   {
+    "title": "Planta alta",
+    "url": "https://cdn.sanity.io/files/ksjgifw0/production/6a8abcd556683c1f6f055f932fc114e17fddf27d.pdf"
+   },
+   {
+    "title": "Vista de frente",
+    "url": "https://cdn.sanity.io/files/ksjgifw0/production/d724e34c892b970198244dcd478988437fc2249f.pdf"
+   }
+  ],
+  "images": [
+   "https://cdn.sanity.io/images/ksjgifw0/production/35bee8a1541304773ce06e9038083c96115fa720-2000x1125.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/73f2f7751845e728e81d8d7b0564b4e52f1fd3b9-2512x1680.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/9f81e31fe02109af2f7e236144ec2321eaaeab4e-2512x1680.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/351844ce8a69965bcfe2929097251ac4e0887a20-1680x945.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/73d497f8f48f85a7a5d13e3c08b3d954935e1d56-2000x1333.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/c84acaf7c2e5a8632091d5a2f34931290b17e983-2767x2167.png",
+   "https://cdn.sanity.io/images/ksjgifw0/production/04598eec5dafa8b2168510b986632daebba34ca4-2767x2167.png",
+   "https://cdn.sanity.io/images/ksjgifw0/production/7087c24d513d53bbc705594b1c799efb78b21fad-4959x1334.png"
+  ],
+  "cats": [
+   "Render",
+   "Render",
+   "Render",
+   "Render",
+   "Render",
+   "Dibujo",
+   "Dibujo",
+   "Dibujo"
+  ],
+  "dims": [
+   [
+    2000,
+    1125
+   ],
+   [
+    2512,
+    1680
+   ],
+   [
+    2512,
+    1680
+   ],
+   [
+    1680,
+    945
+   ],
+   [
+    2000,
+    1333
+   ],
+   [
+    2767,
+    2167
+   ],
+   [
+    2767,
+    2167
+   ],
+   [
+    4959,
+    1334
+   ]
+  ]
+ },
+ "cdc-194": {
+  "order": 10,
+  "images": [
+   "https://cdn.sanity.io/images/ksjgifw0/production/c823843aa1439712661d022e452215e0b6679c49-3509x2480.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/246dd1adf848a09902107d663d6ad51bac90bac8-2480x3509.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/3288ca1758de0481e64a3fa0851366a64f945bc3-3509x1667.png",
+   "https://cdn.sanity.io/images/ksjgifw0/production/f65509cd0382de4b01b33fff8bba48b53ae37386-3509x1667.png",
+   "https://cdn.sanity.io/images/ksjgifw0/production/d1c383a738752d4c35984d18117628db06b131bb-1024x1024.png",
+   "https://cdn.sanity.io/images/ksjgifw0/production/fd46d74d52f1f9808879ead6ad1523faff791b82-1120x895.png",
+   "https://cdn.sanity.io/images/ksjgifw0/production/944b84b10927cf19425373c92b656e2b1d6c1a61-1152x864.png",
+   "https://cdn.sanity.io/images/ksjgifw0/production/ff0a7819e007eb7f2bf012f3d6c59e88a1bc4ecc-1120x895.png",
+   "https://cdn.sanity.io/images/ksjgifw0/production/ea429ee526177a6e2f9a6923757c575d4d08fb30-1120x895.png",
+   "https://cdn.sanity.io/images/ksjgifw0/production/fb3aeb8469ea62bf0e3fac324f9f81b470b3396f-1024x1024.png",
+   "https://cdn.sanity.io/images/ksjgifw0/production/b78abfe6ea9558dd0829cf6d0043a134abaeb378-2496x1680.jpg",
+   "https://cdn.sanity.io/images/ksjgifw0/production/4fc9fef3470a35ec0556194257d15e4af077243d-1537x1023.png",
+   "https://cdn.sanity.io/images/ksjgifw0/production/f5e3fe15100b64b639bc75011e34168b66834ea4-1536x1024.png",
+   "https://cdn.sanity.io/images/ksjgifw0/production/3ed2bc572b9731743e3a490507b67d2a47b263e2-1532x1027.png",
+   "https://cdn.sanity.io/images/ksjgifw0/production/3b5f552de3a5ce456e3c6122f86ea61f6508507b-1537x1023.png",
+   "https://cdn.sanity.io/images/ksjgifw0/production/03d923c92183ba44dab8143b147df0f11c1d544d-1534x1025.png",
+   "https://cdn.sanity.io/images/ksjgifw0/production/a14fb3c0c133ca5a33e20f455d8261051034821d-2528x1684.png",
+   "https://cdn.sanity.io/images/ksjgifw0/production/8131f2691b10fa03e1073827f3415d2591f710c5-2528x1682.png"
+  ],
+  "cats": [
+   "Dibujo",
+   "Dibujo",
+   "Dibujo",
+   "Dibujo",
+   "Render",
+   "Render",
+   "Render",
+   "Render",
+   "Render",
+   "Render",
+   "Render",
+   "Render",
+   "Render",
+   "Render",
+   "Render",
+   "Render",
+   "Render",
+   "Render"
+  ],
+  "dims": [
+   [
+    3509,
+    2480
+   ],
+   [
+    2480,
+    3509
+   ],
+   [
+    3509,
+    1667
+   ],
+   [
+    3509,
+    1667
+   ],
+   [
+    1024,
+    1024
+   ],
+   [
+    1120,
+    895
+   ],
+   [
+    1152,
+    864
+   ],
+   [
+    1120,
+    895
+   ],
+   [
+    1120,
+    895
+   ],
+   [
+    1024,
+    1024
+   ],
+   [
+    2496,
+    1680
+   ],
+   [
+    1537,
+    1023
+   ],
+   [
+    1536,
+    1024
+   ],
+   [
+    1532,
+    1027
+   ],
+   [
+    1537,
+    1023
+   ],
+   [
+    1534,
+    1025
+   ],
+   [
+    2528,
+    1684
+   ],
+   [
+    2528,
+    1682
+   ]
+  ]
+ },
+ "mr-110": {
+  "order": 11
+ }
+}
