@@ -79,6 +79,11 @@ async function fromSanity(S) {
   if (process.env.SANITY_PROJECT_ID) {
     P = await fromSanity(S);
     console.log(`Sanity: ${P.length} proyectos`);
+    // TEMPORAL: portadas en borrador, solo en la vista previa de Netlify. Sacar antes del merge.
+    if (process.env.CONTEXT === 'deploy-preview') {
+      const B = JSON.parse(read('data/borradores-previa.json'));
+      P.forEach((p) => Object.assign(p, B[p.slug] || {}));
+    }
   } else {
     P = P.map((p) => Object.assign({}, p, { dims: p.dims || (p.images || []).map((im) => imgSize(path.join(SRC, im))) }));
   }
