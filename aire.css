@@ -156,13 +156,6 @@
 .a-lb-prev{left:0}
 .a-lb-next{right:0}
 
-/* paginación (mobile) */
-.a-pager{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;padding-top:14px;border-top:1px solid var(--ln)}
-.a-pages{display:flex;gap:14px}
-.a-pager button{color:var(--mu);min-width:24px;min-height:32px}
-.a-pager button.on{color:var(--fg);text-decoration:underline;text-underline-offset:4px}
-.a-pager button[disabled]{opacity:.3;pointer-events:none}
-
 /* 404: muebles que caen */
 .a-404{display:flex;flex-direction:column;gap:14px}
 .a-404-num{font-weight:200;font-size:clamp(120px,24vw,340px);line-height:.8;letter-spacing:-.02em;margin:0 0 8px}
@@ -219,7 +212,7 @@
 }
 
 /* impresión */
-@media print{.a-nav,.a-cursor,.a-float,.a-hero,.a-pager,.a-skip{display:none !important}.a-page-pad{padding-top:0}}
+@media print{.a-nav,.a-cursor,.a-float,.a-hero,.a-skip{display:none !important}.a-page-pad{padding-top:0}}
 .aire.w-sm .a-h2,.aire.w-sm .a-title{font-size:24px}
 
 /* sitio publicado: aunque la página sea corta, el pie queda pegado abajo */

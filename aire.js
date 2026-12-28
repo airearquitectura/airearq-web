@@ -43,6 +43,12 @@
       if (urls[0] !== urls[urls.length - 1]) out += ' srcset="' + urls.map(function (u, k) { return esc(u) + ' ' + ws[k] + 'w'; }).join(', ') + '" sizes="' + sizes + '"';
       return out;
     };
+    // solo srcset/sizes, para <source> (sin tamaños distintos queda una sola dirección)
+    var SRCSET = function (p, ws, sizes) {
+      var urls = ws.map(function (w) { return IMG(p, w); });
+      return urls[0] === urls[urls.length - 1] ? ' srcset="' + esc(urls[0]) + '"'
+        : ' srcset="' + urls.map(function (u, k) { return esc(u) + ' ' + ws[k] + 'w'; }).join(', ') + '" sizes="' + sizes + '"';
+    };
     // medidas reales (las calcula build.js / Sanity): evitan saltos y que el lazy-load cargue todo de golpe
     var DIM = function (pic) { var d = pic.dims; return d ? ' width="' + d[0] + '" height="' + d[1] + '"' : ' width="1500" height="1000"'; };
     var routing = cfg.router === 'path';
@@ -73,7 +79,7 @@
     // portada horizontal del proyecto; si esa misma imagen está en la galería como Render, Dibujo o En obra, no se usa
     var heroPhoto = function (p) { var k = p.hero ? (p.images || []).indexOf(p.hero) : -1; return p.hero && (k < 0 || isDone((p.cats || [])[k])) ? p.hero : ''; };
     var done = P.filter(function (p) { return /terminad/i.test(p.status || ''); });
-    var slidesOf = function (list, img) { return list.map(function (p) { return { img: img(p), proj: P.indexOf(p) }; }).filter(function (s) { return s.img; }); };
+    var slidesOf = function (list, img) { return list.map(function (p) { return { img: img(p), cel: p.heroCel || '', proj: P.indexOf(p) }; }).filter(function (s) { return s.img; }); };
     var feat = done.filter(function (p) { return p.featured; });
     // marcadas con portada horizontal → cualquiera con portada horizontal → primera foto terminada
     var slides = [[feat, heroPhoto], [done, heroPhoto], [feat, firstPhoto], [done, firstPhoto]]
@@ -122,7 +128,9 @@
           '<h1 class="sr-only">' + esc(studio) + (S.studio_full ? ' — ' + esc(S.studio_full) : '') + '</h1>' +
           '<div class="a-hero">' +
             slides.map(function (s, i) {
-              return '<img class="a-slide' + (i === 0 ? ' on' : '') + '"' + SRC(s.img, [800, 1200, 1600, 2000, 2400], '100vw') + ' alt="" decoding="async"' + (i === 0 ? ' fetchpriority="high"' : ' loading="lazy"') + '>';
+              // en celular vertical va la "Portada para celular", si el proyecto la tiene; si no, la horizontal recortada
+              var cel = s.cel ? '<source media="(max-width: 720px) and (orientation: portrait)"' + SRCSET(s.cel, [800, 1200, 1600, 2000], '75vh') + '>' : '';
+              return '<picture>' + cel + '<img class="a-slide' + (i === 0 ? ' on' : '') + '"' + SRC(s.img, [800, 1200, 1600, 2000, 2400], '100vw') + ' alt="" decoding="async"' + (i === 0 ? ' fetchpriority="high"' : ' loading="lazy"') + '></picture>';
             }).join('') +
             '<div class="a-shade"></div>' +
             '<canvas class="a-dots" aria-hidden="true"></canvas>' +
@@ -130,7 +138,7 @@
           '</div>' +
           '<section class="a-works" data-works aria-labelledby="h-trabajos">' +
             '<div class="a-head"><h2 id="h-trabajos" class="a-h2">Trabajos</h2></div>' +
-            '<div><div class="a-grid"></div><nav class="a-pager" aria-label="Páginas de trabajos" hidden></nav></div>' +
+            '<div><div class="a-grid"></div></div>' +
           '</section>' +
         '</section>' +
         '<section data-page="index" class="a-page-pad" hidden><div class="a-head"><h1 class="a-h2">Contenido</h1></div><div class="a-index"></div></section>' +
@@ -279,22 +287,6 @@
         '<div class="a-cap"><b>' + esc(p.title) + '</b> <span>' + meta + '</span></div></a>';
     }).join('');
 
-    /* paginación de trabajos: solo en mobile, de a 6 */
-    var PER = 6, pg = 0;
-    function paginate() {
-      var mobile = root.classList.contains('w-sm');
-      var cards = qa('.a-grid .a-card'), pages = Math.max(1, Math.ceil(cards.length / PER));
-      if (pg >= pages) pg = pages - 1;
-      cards.forEach(function (c, k) { c.hidden = mobile && Math.floor(k / PER) !== pg; });
-      var nav = q('.a-pager');
-      nav.hidden = !mobile || pages < 2;
-      if (nav.hidden) return;
-      var h = '<button type="button" data-pg="' + (pg - 1) + '"' + (pg === 0 ? ' disabled' : '') + '>← Anterior</button><span class="a-pages">';
-      for (var k = 0; k < pages; k++) h += '<button type="button" data-pg="' + k + '" aria-label="Página ' + (k + 1) + '"' + (k === pg ? ' class="on" aria-current="page"' : '') + '>' + (k + 1) + '</button>';
-      h += '</span><button type="button" data-pg="' + (pg + 1) + '"' + (pg === pages - 1 ? ' disabled' : '') + '>Siguiente →</button>';
-      nav.innerHTML = h;
-    }
-
     /* ---------- índice ---------- */
     var byYear = P.map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) { return byDate(a.p, b.p); });
     q('.a-index').innerHTML = byYear.map(function (o) {
@@ -422,18 +414,13 @@
     }
     on(root, 'click', function (e) {
       if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      var t = e.target.closest ? e.target.closest('[data-go],[data-menu],[data-menu-close],[data-p],[data-close],[data-lb],[data-pg]') : null;
+      var t = e.target.closest ? e.target.closest('[data-go],[data-menu],[data-menu-close],[data-p],[data-close],[data-lb]') : null;
       if (!t || !root.contains(t)) return;
       if (t.hasAttribute('data-go')) { e.preventDefault(); go(t.getAttribute('data-go')); }
       else if (t.hasAttribute('data-p')) { e.preventDefault(); openProject(+t.getAttribute('data-p')); }
       else if (t.hasAttribute('data-menu')) { openMenu(); }
       else if (t.hasAttribute('data-menu-close')) { closeMenu(true); }
       else if (t.hasAttribute('data-close')) { closeModal(); }
-      else if (t.hasAttribute('data-pg')) {
-        if (t.disabled) return;
-        pg = +t.getAttribute('data-pg'); paginate();
-        var w = q('[data-works]'); if (w) w.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-      }
       else if (t.hasAttribute('data-lb')) { var lb = t.getAttribute('data-lb').split(':'); openLightbox(+lb[0], +lb[1], t); }
     });
     var lock = function (v) { if (routing) document.documentElement.style.overflow = v ? 'hidden' : ''; };
@@ -795,6 +782,7 @@
     on(hero, 'touchend', function () { D.mx = D.my = -1e4; D.pvx = D.pvy = 0; }, { passive: true });
 
     /* ---------- rotación de slides (se pausa fuera de vista, con el mouse encima o con movimiento reducido) ---------- */
+    var SLIDE_MS = 6000; // tiempo de cada foto en pantalla
     var cur_i = 0, timer = 0, heroVisible = true, hovering = false;
     function show(i) {
       cur_i = i;
@@ -816,7 +804,7 @@
     function resumeSlides() {
       pauseSlides();
       if (slides.length < 2 || reduced || document.hidden || !heroVisible || hovering || page !== 'home') return;
-      timer = setTimeout(function () { show((cur_i + 1) % slides.length); resumeSlides(); }, 3500);
+      timer = setTimeout(function () { show((cur_i + 1) % slides.length); resumeSlides(); }, SLIDE_MS);
     }
     on(document, 'visibilitychange', resumeSlides);
     var io = window.IntersectionObserver ? new IntersectionObserver(function (en) {
@@ -838,15 +826,13 @@
     on(window, 'scroll', requestNav, { passive: true });
 
     /* ---------- anchos ---------- */
-    var lastW = -1, lastSm = null;
+    var lastW = -1;
     function sized() {
       var w = root.clientWidth;
       if (w === lastW) return;
       lastW = w;
       root.classList.toggle('w-md', w <= 1100);
-      var sm = w <= 720;
-      root.classList.toggle('w-sm', sm);
-      if (sm !== lastSm) { lastSm = sm; paginate(); }
+      root.classList.toggle('w-sm', w <= 720);
       if (cfg.heroHeight) { var hh = cfg.heroHeight(w); if (hh) hero.style.height = hh + 'px'; }
       measure();
       requestNav();

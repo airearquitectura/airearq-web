@@ -40,7 +40,7 @@ async function fromSanity(S) {
       "about": {"city": city, "address": address, "paragraphs": about}},
     "projects": *[_type == "project" && !(_id in path("drafts.**"))] | order(order asc, year desc){
       _updatedAt, title, "slug": slug.current, year, category, location, area, status, team, description, featured, order,
-      "hero": portadaHorizontal.asset->url, "cover": portadaVertical.asset->url,
+      "hero": portadaHorizontal.asset->url, "cover": portadaVertical.asset->url, "heroCel": portadaCelular.asset->url,
       "images": images[].asset->url,
       "cats": images[].categoria,
       "dims": images[].asset->metadata.dimensions{width, height},
