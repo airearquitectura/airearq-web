@@ -32,6 +32,7 @@ Plan gratis: 300 créditos/mes (≈ 19 deploys contando el tráfico). Al agotars
 ## Campos de cada proyecto
 - **Estado**: con "En proceso", en Trabajos se muestra el nombre y un botón "En proceso" en lugar de la foto de la derecha, y en Contenido aparece el dibujo.
 - **Portada horizontal (hero)**: foto del carrusel de la portada. Sin ella, el proyecto no aparece en la portada. "Mostrar en la portada" tiene que estar tildado.
+- **Portada para celular**: opcional. Foto vertical para ese mismo carrusel en el teléfono. Sin ella se usa la horizontal, recortada.
 - **Portada vertical**: va a la derecha en Trabajos y al pasar el mouse en Contenido. Si está vacía se usa la primera foto de Terminado.
 - **Imágenes**: cada una con categoría Terminado, En obra, Render o Dibujo. En Trabajos, a la izquierda va el primer Dibujo (si no hay: Render, luego En obra).
 - **Planos en PDF**: aparecen como descargas en la página del proyecto.

@@ -16,6 +16,7 @@ export const project = defineType({
     defineField({ name: 'area', title: 'Superficie', type: 'string', description: 'Ej: 180 m²' }),
     defineField({ name: 'status', title: 'Estado', type: 'string', options: { list: ['Obra terminada', 'En obra', 'En proceso', 'Proyecto', 'Propuesta', 'Efímero', 'Producción propia'] } }),
     defineField({ name: 'portadaHorizontal', title: 'Portada horizontal (hero)', type: 'image', options: { hotspot: true }, description: 'Foto horizontal para el carrusel de la portada. Si está vacía, el proyecto no aparece en la portada.' }),
+    defineField({ name: 'portadaCelular', title: 'Portada para celular', type: 'image', options: { hotspot: true }, description: 'Opcional. Foto vertical para el carrusel de la portada en celular. Si está vacía se usa la portada horizontal, recortada.' }),
     defineField({ name: 'portadaVertical', title: 'Portada vertical', type: 'image', options: { hotspot: true }, description: 'Foto vertical: va a la derecha en Trabajos y al pasar el mouse en Contenido. Si está vacía se usa la primera foto de Terminado.' }),
     defineField({ name: 'team', title: 'Equipo', type: 'string' }),
     defineField({ name: 'description', title: 'Descripción', type: 'text', rows: 5, description: 'Las primeras ~150 letras se usan como descripción en Google.' }),
