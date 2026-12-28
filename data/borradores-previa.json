@@ -4,6 +4,7 @@
   "heroCel": "https://cdn.sanity.io/images/ksjgifw0/production/9fefa6475ee832182f279937e39b9ea815c17284-1516x2022.jpg"
  },
  "mr-223": {
-  "heroCel": "https://cdn.sanity.io/images/ksjgifw0/production/03a0f27e059b4abc4fad4b3a67d0557247b7cb85-1350x2700.jpg"
+  "hero": "https://cdn.sanity.io/images/ksjgifw0/production/4dce0931030b84dcf5c429f5f189760a7abb10cf-2370x1580.jpg",
+  "heroCel": "https://cdn.sanity.io/images/ksjgifw0/production/42240fedeb2e1aa3bc57f2ccd8c47d48e779c7d5-2000x3700.jpg"
  }
 }
