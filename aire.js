@@ -730,13 +730,13 @@
     }
     var easeIO = function (u) { return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; };
     // brisa automática: un punto invisible que cruza la palabra ondulando, una vez para cada lado
-    var BR = { on: false, t: 0, dir: -1, ph: 0, timer: 0 }, BR_FIRST = 1000, BR_EVERY = 10000, BR_CROSS = 4.2, BR_SOFT = 0.7;
+    var BR = { on: false, used: 0, t: 0, dir: -1, ph: 0, timer: 0 }, BR_FIRST = 1000, BR_EVERY = 10000, BR_CROSS = 4.2, BR_SOFT = 0.7;
     function nextBreeze(ms) {
       clearTimeout(BR.timer);
       if (reduced || BR.end) return;
       BR.timer = setTimeout(function () {
-        // espera si no se ve la portada o si hace poco se usó el mouse o el dedo
-        if (document.hidden || !D.vis || page !== 'home' || !D.n || (D.moved && performance.now() - D.moved < 4000)) { nextBreeze(2000); return; }
+        // espera si no se ve la portada o si hace poco se pasó el mouse o el dedo por la palabra
+        if (document.hidden || !D.vis || page !== 'home' || !D.n || (BR.used && performance.now() - BR.used < 3000)) { nextBreeze(500); return; }
         BR.on = true; BR.t = 0; BR.dir = -BR.dir; BR.ph = Math.random() * 6.28;
         kick(); nextBreeze(BR_EVERY);
       }, ms);
@@ -803,8 +803,11 @@
     function pointAt(cx, cy) {
       var b = hero.getBoundingClientRect(), k = b.width / (hero.clientWidth || 1) || 1;
       var x = (cx - b.left) / k, y = (cy - b.top) / k;
+      // al cargar, el navegador avisa del mouse aunque esté quieto: ese aviso no frena la brisa
+      var real = D.mx > -1e3 && (x !== D.mx || y !== D.my);
       if (D.mx > -1e3) { D.pvx = D.pvx * 0.5 + (x - D.mx) * 0.5; D.pvy = D.pvy * 0.5 + (y - D.my) * 0.5; }
-      D.mx = x; D.my = y; D.moved = performance.now(); BR.on = false;        // el mouse manda
+      D.mx = x; D.my = y; D.moved = performance.now();
+      if (real && x > D.gx - D.R && y > D.gy - D.R && x < D.gx + D.cols * D.gap + D.R && y < D.gy + D.rows * D.gap + D.R) { BR.on = false; BR.used = D.moved; }   // sobre la palabra, el mouse manda
       kick();
     }
     on(hero, 'mousemove', function (e) { pointAt(e.clientX, e.clientY); }, { passive: true });
