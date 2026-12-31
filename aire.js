@@ -807,7 +807,7 @@
     on(hero, 'touchend', function () { D.mx = D.my = -1e4; D.pvx = D.pvy = 0; }, { passive: true });
 
     /* ---------- rotación de slides (se pausa fuera de vista, con el mouse encima o con movimiento reducido) ---------- */
-    var SLIDE_MS = 6000; // tiempo de cada foto en pantalla
+    var SLIDE_MS = 5000; // tiempo de cada foto en pantalla
     var cur_i = 0, timer = 0, heroVisible = true, hovering = false;
     function show(i) {
       cur_i = i;
