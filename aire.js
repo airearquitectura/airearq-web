@@ -627,6 +627,7 @@
        sube un poco, sigue la dirección del movimiento, flota ≈ 1 s y vuelve despacio (≈ 2,4 s).
        Nunca se dibujan recortes de la letra: el polvo son motas redondas de borde difuso, y el hueco en la palabra es una máscara
        (un punto por mota, ampliada con suavizado) que se abre y se cierra de a poco. Así no aparecen bloques ni escalones.
+       Además, cada tanto una brisa cruza sola la palabra y la esfuma apenas (sin mouse; no corre con movimiento reducido).
        En celular, deslizando el dedo por las letras. El loop solo corre mientras hay motas fuera de lugar. */
     var hero = q('.a-hero'), cv = q('.a-dots'), ctx = cv.getContext('2d');
     var D = { W: 0, H: 0, dpr: 1, n: 0, raf: 0, vis: true, R: 40, gap: 3, unit: 8, off: null, mx: -1e4, my: -1e4, pvx: 0, pvy: 0, last: 0, moved: 0, puff: null };
@@ -693,6 +694,7 @@
       D.x = Float32Array.from(hx); D.y = Float32Array.from(hy);
       D.vx = new Float32Array(n); D.vy = new Float32Array(n); D.sx = new Float32Array(n); D.sy = new Float32Array(n);
       D.st = new Uint8Array(n); D.t = new Float32Array(n); D.a = new Float32Array(n); D.h = new Float32Array(n); D.k = new Float32Array(n);
+      D.m = new Float32Array(n).fill(1);                 // cuánto se esfuma cada mota: 1 con el mouse, menos con la brisa
       draw();
     }
     function draw() {
@@ -705,7 +707,7 @@
       // hueco difuso donde la letra se hizo polvo
       var hole = D.hole, cols = D.cols, px = D.mimg.data;
       hole.fill(0);
-      for (i = 0; i < n; i++) if (D.h[i] > 0) { any = true; hole[D.ci[i]] = D.h[i]; }
+      for (i = 0; i < n; i++) if (D.h[i] > 0) { any = true; hole[D.ci[i]] = D.h[i] * D.m[i]; }
       if (!any) return;
       soften(hole, D.tmp, cols, D.rows);
       for (i = 0; i < hole.length; i++) px[i * 4 + 3] = D.norm[i] > 0.001 ? 255 * hole[i] / D.norm[i] : 0;   // promedio solo sobre la letra: borra parejo hasta el borde
@@ -721,23 +723,53 @@
       for (i = 0; i < n; i++) {
         if (!D.h[i]) continue;
         var a = Math.pow(D.a[i], 0.4), sz = G * 5 + (U * 7 - G * 5) * a * D.k[i];
-        dc.globalAlpha = D.h[i] * D.w[i] * (0.2 - 0.178 * a);
+        dc.globalAlpha = D.h[i] * D.m[i] * D.w[i] * (0.2 - 0.178 * a);
         dc.drawImage(P, D.x[i] - sz / 2, D.y[i] - sz / 2, sz, sz);
       }
       ctx.drawImage(D.dust, 0, 0, D.dust.width / D.ds, D.dust.height / D.ds);
     }
     var easeIO = function (u) { return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; };
+    // brisa automática: un punto invisible que cruza la palabra ondulando, una vez para cada lado
+    var BR = { on: false, t: 0, dir: -1, ph: 0, timer: 0 }, BR_FIRST = 2500, BR_EVERY = 10000, BR_CROSS = 4.2, BR_SOFT = 0.7;
+    function nextBreeze(ms) {
+      clearTimeout(BR.timer);
+      if (reduced) return;
+      BR.timer = setTimeout(function () {
+        // espera si no se ve la portada o si hace poco se usó el mouse o el dedo
+        if (document.hidden || !D.vis || page !== 'home' || !D.n || (D.moved && performance.now() - D.moved < 4000)) { nextBreeze(2000); return; }
+        BR.on = true; BR.t = 0; BR.dir = -BR.dir; BR.ph = Math.random() * 6.28;
+        kick(); nextBreeze(BR_EVERY);
+      }, ms);
+    }
     function step(now) {
       D.raf = 0;
       var dt = Math.min(0.05, (now - (D.last || now)) / 1000); D.last = now;
       var n = D.n, busy = false, R = D.R, mx = D.mx, my = D.my, push = now - D.moved < 60;
       var f60 = dt * 60, drag = Math.pow(0.93, f60), T = now / 1000, q1 = 5 / R, wide = Math.max(2.4, D.unit * 0.75);   // igual de rápido en pantallas de 60 y 120 Hz
+      var bx = 0, by = 0;
+      if (BR.on) {
+        BR.t += dt;
+        var bu = BR.t / BR_CROSS, ww = D.cols * D.gap, hh = D.rows * D.gap;
+        if (bu >= 1) BR.on = false;
+        bx = D.gx + ww / 2 + BR.dir * (bu - 0.5) * (ww + 2 * R); by = D.gy + hh / 2 + Math.sin(bu * 7 + BR.ph) * hh * 0.3;
+      }
       for (var i = 0; i < n; i++) {
         var st = D.st[i];
-        if (push && st !== 1) {
+        if (BR.on && !st) {
+          var ex = D.x[i] - bx, ey = D.y[i] - by, ed = ex * ex + ey * ey;
+          if (ed < R * R) {
+            // más fuerte en el centro de la franja, nada en el borde; se mueve mucho menos que con el mouse
+            D.m[i] = BR_SOFT * (1 - ey * ey / (R * R));
+            D.vx[i] = BR.dir * 0.8 + (Math.random() - 0.5) * wide * 0.4;
+            D.vy[i] = ey / R * 0.6 - 0.6 + (Math.random() - 0.5) * wide * 0.4;
+            D.st[i] = st = 1; D.t[i] = -Math.random() * 0.25; D.k[i] = 0.5 + Math.random();
+          }
+        }
+        if (push && (st !== 1 || D.m[i] < 1)) {
           var dx = D.x[i] - mx, dy = D.y[i] - my, d2 = dx * dx + dy * dy;
           if (d2 < R * R) {
             var d = Math.sqrt(d2) || 1, f = 1 - d / R;
+            D.h[i] *= D.m[i]; D.m[i] = 1;
             D.vx[i] = dx / d * f * 5 + D.pvx * 0.35 + (Math.random() - 0.5) * wide;
             D.vy[i] = dy / d * f * 5 + D.pvy * 0.35 - 1.4 + (Math.random() - 0.5) * wide;
             D.st[i] = st = 1; D.t[i] = -Math.random() * 0.25; D.k[i] = 0.5 + Math.random();
@@ -760,11 +792,11 @@
           D.x[i] = D.sx[i] + (D.hx[i] - D.sx[i]) * e; D.y[i] = D.sy[i] + (D.hy[i] - D.sy[i]) * e;
           D.a[i] = 1 - e;
           D.h[i] = u < 0.7 ? 1 : 1 - easeIO((u - 0.7) / 0.3);   // al llegar, el polvo se funde con la letra nítida
-          if (u >= 1) { D.st[i] = 0; D.a[i] = 0; D.h[i] = 0; D.x[i] = D.hx[i]; D.y[i] = D.hy[i]; }
+          if (u >= 1) { D.st[i] = 0; D.a[i] = 0; D.h[i] = 0; D.m[i] = 1; D.x[i] = D.hx[i]; D.y[i] = D.hy[i]; }
         }
       }
       draw();
-      if ((busy || push) && D.vis && page === 'home') D.raf = requestAnimationFrame(step);
+      if ((busy || push || BR.on) && D.vis && page === 'home') D.raf = requestAnimationFrame(step);
       else D.last = 0;
     }
     function kick() { if (!D.raf && D.n && !reduced) D.raf = requestAnimationFrame(step); }
@@ -772,7 +804,7 @@
       var b = hero.getBoundingClientRect(), k = b.width / (hero.clientWidth || 1) || 1;
       var x = (cx - b.left) / k, y = (cy - b.top) / k;
       if (D.mx > -1e3) { D.pvx = D.pvx * 0.5 + (x - D.mx) * 0.5; D.pvy = D.pvy * 0.5 + (y - D.my) * 0.5; }
-      D.mx = x; D.my = y; D.moved = performance.now();
+      D.mx = x; D.my = y; D.moved = performance.now(); BR.on = false;        // el mouse manda
       kick();
     }
     on(hero, 'mousemove', function (e) { pointAt(e.clientX, e.clientY); }, { passive: true });
@@ -846,6 +878,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
     sized();
     heroCard(0);
+    nextBreeze(BR_FIRST);
 
     // ruta inicial
     if (routing) {
@@ -857,7 +890,7 @@
 
     return {
       destroy: function () {
-        pauseSlides();
+        pauseSlides(); clearTimeout(BR.timer);
         if (D.raf) cancelAnimationFrame(D.raf);
         if (ro) ro.disconnect();
         if (heroRo) heroRo.disconnect();
