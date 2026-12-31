@@ -627,6 +627,7 @@
        sube un poco, sigue la dirección del movimiento, flota ≈ 1 s y vuelve despacio (≈ 2,4 s).
        Nunca se dibujan recortes de la letra: el polvo son motas redondas de borde difuso, y el hueco en la palabra es una máscara
        (un punto por mota, ampliada con suavizado) que se abre y se cierra de a poco. Así no aparecen bloques ni escalones.
+       Además, cada tanto una brisa cruza sola la palabra y la esfuma igual que el mouse ( no corre con movimiento reducido).
        En celular, deslizando el dedo por las letras. El loop solo corre mientras hay motas fuera de lugar. */
     var hero = q('.a-hero'), cv = q('.a-dots'), ctx = cv.getContext('2d');
     var D = { W: 0, H: 0, dpr: 1, n: 0, raf: 0, vis: true, R: 40, gap: 3, unit: 8, off: null, mx: -1e4, my: -1e4, pvx: 0, pvy: 0, last: 0, moved: 0, puff: null };
@@ -727,19 +728,40 @@
       ctx.drawImage(D.dust, 0, 0, D.dust.width / D.ds, D.dust.height / D.ds);
     }
     var easeIO = function (u) { return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; };
+    // brisa automática: un punto invisible que cruza la palabra ondulando, una vez para cada lado
+    var BR = { on: false, used: 0, t: 0, dir: -1, ph: 0, timer: 0 }, BR_FIRST = 1000, BR_EVERY = 10000, BR_CROSS = 2.6;
+    function nextBreeze(ms) {
+      clearTimeout(BR.timer);
+      if (reduced || BR.end) return;
+      BR.timer = setTimeout(function () {
+        // espera si no se ve la portada o si hace poco se pasó el mouse o el dedo por la palabra
+        if (document.hidden || !D.vis || page !== 'home' || !D.n || (BR.used && performance.now() - BR.used < 3000)) { nextBreeze(500); return; }
+        BR.on = true; BR.t = 0; BR.dir = -BR.dir; BR.ph = Math.random() * 6.28;
+        kick(); nextBreeze(BR_EVERY);
+      }, ms);
+    }
     function step(now) {
       D.raf = 0;
       var dt = Math.min(0.05, (now - (D.last || now)) / 1000); D.last = now;
       var n = D.n, busy = false, R = D.R, mx = D.mx, my = D.my, push = now - D.moved < 60;
       var f60 = dt * 60, drag = Math.pow(0.93, f60), T = now / 1000, q1 = 5 / R, wide = Math.max(2.4, D.unit * 0.75);   // igual de rápido en pantallas de 60 y 120 Hz
+      var pvx = D.pvx, pvy = D.pvy;
+      if (BR.on) {                                        // la brisa hace de mouse: mismo empuje, mismo radio
+        BR.t += dt;
+        var bu = BR.t / BR_CROSS, ww = D.cols * D.gap, hh = D.rows * D.gap;
+        if (bu >= 1) BR.on = false;
+        mx = D.gx + ww / 2 + BR.dir * (bu - 0.5) * (ww + 2 * R); my = D.gy + hh / 2 + Math.sin(bu * 7 + BR.ph) * hh * 0.3;
+        pvx = BR.dir * (ww + 2 * R) / BR_CROSS / 60; pvy = Math.cos(bu * 7 + BR.ph) * hh * 2.1 / BR_CROSS / 60;
+        push = true;
+      }
       for (var i = 0; i < n; i++) {
         var st = D.st[i];
         if (push && st !== 1) {
           var dx = D.x[i] - mx, dy = D.y[i] - my, d2 = dx * dx + dy * dy;
           if (d2 < R * R) {
             var d = Math.sqrt(d2) || 1, f = 1 - d / R;
-            D.vx[i] = dx / d * f * 5 + D.pvx * 0.35 + (Math.random() - 0.5) * wide;
-            D.vy[i] = dy / d * f * 5 + D.pvy * 0.35 - 1.4 + (Math.random() - 0.5) * wide;
+            D.vx[i] = dx / d * f * 5 + pvx * 0.35 + (Math.random() - 0.5) * wide;
+            D.vy[i] = dy / d * f * 5 + pvy * 0.35 - 1.4 + (Math.random() - 0.5) * wide;
             D.st[i] = st = 1; D.t[i] = -Math.random() * 0.25; D.k[i] = 0.5 + Math.random();
           }
         }
@@ -764,15 +786,18 @@
         }
       }
       draw();
-      if ((busy || push) && D.vis && page === 'home') D.raf = requestAnimationFrame(step);
+      if ((busy || push || BR.on) && D.vis && page === 'home') D.raf = requestAnimationFrame(step);
       else D.last = 0;
     }
     function kick() { if (!D.raf && D.n && !reduced) D.raf = requestAnimationFrame(step); }
     function pointAt(cx, cy) {
       var b = hero.getBoundingClientRect(), k = b.width / (hero.clientWidth || 1) || 1;
       var x = (cx - b.left) / k, y = (cy - b.top) / k;
+      // al cargar, el navegador avisa del mouse aunque esté quieto: ese aviso no frena la brisa
+      var real = D.mx > -1e3 && (x !== D.mx || y !== D.my);
       if (D.mx > -1e3) { D.pvx = D.pvx * 0.5 + (x - D.mx) * 0.5; D.pvy = D.pvy * 0.5 + (y - D.my) * 0.5; }
       D.mx = x; D.my = y; D.moved = performance.now();
+      if (real && x > D.gx - D.R && y > D.gy - D.R && x < D.gx + D.cols * D.gap + D.R && y < D.gy + D.rows * D.gap + D.R) { BR.on = false; BR.used = D.moved; }   // sobre la palabra, el mouse manda
       kick();
     }
     on(hero, 'mousemove', function (e) { pointAt(e.clientX, e.clientY); }, { passive: true });
@@ -846,6 +871,8 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
     sized();
     heroCard(0);
+    // la primera, al segundo de entrar; espera la tipografía porque al cargar se vuelve a medir la palabra
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { nextBreeze(BR_FIRST); }); else nextBreeze(BR_FIRST);
 
     // ruta inicial
     if (routing) {
@@ -857,7 +884,7 @@
 
     return {
       destroy: function () {
-        pauseSlides();
+        pauseSlides(); BR.end = true; clearTimeout(BR.timer);
         if (D.raf) cancelAnimationFrame(D.raf);
         if (ro) ro.disconnect();
         if (heroRo) heroRo.disconnect();
