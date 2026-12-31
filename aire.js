@@ -730,10 +730,10 @@
     }
     var easeIO = function (u) { return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; };
     // brisa automática: un punto invisible que cruza la palabra ondulando, una vez para cada lado
-    var BR = { on: false, t: 0, dir: -1, ph: 0, timer: 0 }, BR_FIRST = 2500, BR_EVERY = 10000, BR_CROSS = 4.2, BR_SOFT = 0.7;
+    var BR = { on: false, t: 0, dir: -1, ph: 0, timer: 0 }, BR_FIRST = 1000, BR_EVERY = 10000, BR_CROSS = 4.2, BR_SOFT = 0.7;
     function nextBreeze(ms) {
       clearTimeout(BR.timer);
-      if (reduced) return;
+      if (reduced || BR.end) return;
       BR.timer = setTimeout(function () {
         // espera si no se ve la portada o si hace poco se usó el mouse o el dedo
         if (document.hidden || !D.vis || page !== 'home' || !D.n || (D.moved && performance.now() - D.moved < 4000)) { nextBreeze(2000); return; }
@@ -878,7 +878,8 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
     sized();
     heroCard(0);
-    nextBreeze(BR_FIRST);
+    // la primera, al segundo de entrar; espera la tipografía porque al cargar se vuelve a medir la palabra
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { nextBreeze(BR_FIRST); }); else nextBreeze(BR_FIRST);
 
     // ruta inicial
     if (routing) {
@@ -890,7 +891,7 @@
 
     return {
       destroy: function () {
-        pauseSlides(); clearTimeout(BR.timer);
+        pauseSlides(); BR.end = true; clearTimeout(BR.timer);
         if (D.raf) cancelAnimationFrame(D.raf);
         if (ro) ro.disconnect();
         if (heroRo) heroRo.disconnect();
